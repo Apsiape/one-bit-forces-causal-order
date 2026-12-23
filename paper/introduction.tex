@@ -1,0 +1,269 @@
+\section{Introduction}\label{sec:intro}
+
+Why do the interactions we can repeat look causally ordered? Alice can
+send a message to Bob today and receive a reply tomorrow. To turn two
+uses of a device into this conversation, Bob need only remember one bit
+from the first message. But what happens if Alice and Bob can each
+choose which use comes first? A return path can now close a loop.
+The requirement that probabilities still sum to one puts a restriction
+on what the device can do even in a \emph{single} use.
+
+We find that one remembered bit per laboratory suffices. If the same
+interaction can be supplied arbitrarily many times and the laboratories
+can choose their visit orders independently, its one-use statistics
+admit the following description. Draw an order of the laboratories
+before they act. Run a circuit in that order. Conversely, every mixture
+of this kind can be reused by drawing the order just once for the
+whole run. The laboratories can have different visit orders even though
+the circuit has a fixed order of laboratories.
+
+The timing of that draw matters. A third laboratory could send a bit
+that decides whether Alice speaks first or Bob does. Such classical
+control can leave a signature that no advance draw reproduces. Our
+criterion excludes even these processes when that signature is present.
+It is an operational reason for seeing order in repeatable interactions.
+It says what description the observations admit, without inferring a
+physical time coordinate or the actual construction of a device.
+
+Two published questions sharpen this distinction. Jia and Sakharwade
+asked when different local descriptions can come from one global
+process \cite[Sec.~IV, p.~6]{JS}. The repeated marginal is the simplest
+instance. Costa, Barrett and Shrapnel asked whether exchangeability
+preserves causal separability in the components of a mixture
+\cite[pp.~11--12]{CBS}. Their laboratories in different trials are
+separate parties. Here the answer changes according to how many
+members of the sequence have to be separable.
+
+\subsection{One bit and a choice of visits suffice}
+
+At each length we ask for one positive process that works for
+\emph{every} allowed combination of schedules. Each laboratory chooses
+its list before the run. Unused ports discard their inputs and send
+maximally mixed outputs. Each retained use must give the same process.
+We permit arbitrary correlations between uses and a fresh solution at
+each length. All spaces for one use are finite and fixed.
+
+\paragraph{Theorem A (informal, \hyperref[th:A]{formal statement}).}
+One bit per laboratory and independently chosen cyclic rotations of
+the visit list already impose every normalization test of joint control.
+Unlimited reuse then characterizes mixtures of fixed orders.
+The sharp worst-case distance after $n$ uses scales as $1/\sqrt n$
+for three or more laboratories and as $1/n$ for two quantum laboratories
+in suitable fixed dimensions.
+
+\begin{figure}[htbp]
+\centering
+\small
+{\color{ink}\sffamily\bfseries Which one-use processes work at every length?\par}
+\smallskip
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}P{.29\linewidth}P{.45\linewidth}P{.185\linewidth}@{}}
+\toprule
+\textbf{Laboratory access} & \textbf{Reusable processes} & \textbf{Basis}\\
+\midrule
+No memory between visits & Every valid process, even with free choice of visits &
+\Prop{pr:memoryless}\\[4pt]
+\textcolor{teal}{\textbf{One bit and free choice}} &
+\textcolor{teal}{\textbf{Exactly the mixtures of fixed orders. Independent rotations suffice.}} &
+\textcolor{teal}{\Th{th:A}}\\[4pt]
+One bit, each visit moves at most $w_n$ places &
+Exactly those mixtures for unbounded $w_n$. Other processes survive a bounded limit. &
+\Th{th:window}\\[4pt]
+One bit, two prescribed lists at two laboratories &
+Exactly those mixtures for unbounded longest reversal. Other processes survive a bounded reversal. &
+\Th{th:prescribed}\\[4pt]
+Same visit order, any memory & Every valid process, by independent repetition &
+\cite[Sec.~7]{Tao}, \Prop{pr:sync}\\[4pt]
+Arbitrary joint control & Exactly the mixtures of fixed orders &
+\Prop{pr:infinite}\\
+\bottomrule
+\end{tabular}
+\caption{Each one-bit row allows one bit per laboratory. More sequential
+memory leaves those rows unchanged. Examples outside the mixture set
+use suitable fixed spaces. Numbered results are proved here.}\label{fig:land}
+\end{figure}
+
+How can one bit do the work of a quantum memory? It need only test
+one correlation at a time. At each earlier visit the laboratory
+obtains a sign and multiplies its stored sign by it. On its last
+relevant visit it uses the stored sign to choose between two channels.
+Comparing total probabilities for opposite choices isolates the
+correlation. The bit reproduces the normalization equations. A general joint
+channel can transmit more information.
+
+There is a second resource in \Fig{fig:land}. Even a large memory can
+carry information only to a visit still to come.
+
+\newpage
+\paragraph{Theorem B (informal, \hyperref[th:schedules]{formal statement}).}
+If each visit can move only a bounded number of places, some processes
+outside the mixture set work forever. Unbounded displacement limits
+restore the mixture criterion. For two prescribed lists the decisive
+quantity is the length of the longest list of labels that the two
+laboratories visit in opposite orders.
+
+The next result keeps the parties in different trials separate.
+Exchangeability gives a single probability law for the whole sequence
+\cite[Cor.~9]{CBS}. Each draw specifies a process to be repeated
+independently.
+
+\paragraph{Theorem C (informal, \hyperref[th:cbs]{formal statement}).}
+If the global process is causally separable at arbitrarily large
+lengths, almost every draw is causally separable. For any fixed
+$N\ge2$, all members through $N$ can be causally separable even when
+no mixture of i.i.d.\ causally separable processes reproduces the
+$N$-trial member.
+
+\subsection{An inversion can close a return path}
+
+Consider a channel from Alice to Bob on use one and a channel back on
+use two. In \Fig{fig:access} the same two channels are tested with
+different lists. Copying a classical bit around the loop on the left
+gives two consistent assignments, so the total probability is two.
+On the right the second use cannot affect the first.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node at (2.9,2.45) {\textbf{Opposite visits}};
+\node at (10.25,2.45) {\textbf{Common sequence}};
+\foreach \x/\who in {0.85/A,4.95/B,8.2/A,12.3/B}{
+ \node[box,minimum width=12mm] at (\x,1.55) {$\who_1$};
+ \node[box,minimum width=12mm] at (\x,0) {$\who_2$};
+}
+\foreach \x/\y in {0.85/4.95,8.2/12.3}{
+ \draw[arr,teal] (\x+0.66,1.55) -- node[above]{use 1} (\y-0.66,1.55);
+ \draw[arr,teal] (\y-0.66,0) -- node[below]{use 2} (\x+0.66,0);
+}
+\foreach \x in {4.95,8.2,12.3}{\draw[arr] (\x,1.11)--(\x,0.45);}
+\draw[arr,rust,thick] (0.85,0.45)--(0.85,1.11);
+\node[rust] at (2.9,.77) {return path};
+\node at (10.25,.77) {memory flows down};
+\end{tikzpicture}
+\caption{Horizontal arrows carry the two messages. Vertical arrows
+carry one bit between visits at each laboratory. Only the left pair of
+lists allows a bit to return to its starting point.}\label{fig:access}
+\end{figure}
+
+A failure of independent copies still leaves room for correlations.
+The quantum switch gives a case in which that freedom cannot help.
+
+\paragraph{Theorem D (informal, \hyperref[th:D]{formal statement}).}
+One pair of opposite visits, with a bit at each of $A$ and $B$, rules
+out any surviving order coherence in the switch with a fixed initial
+target and a final recipient of the control (conventions of
+\Def{df:switch}). Completely dephasing an internal control restores reuse.
+If a past laboratory supplies the control, even complete dephasing fails.
+
+When correlations do help, we measure their cost by the total correlation
+of the normalized process, in bits.
+
+\paragraph{Theorem E (informal, \hyperref[th:rate]{formal statement}).}
+Consider a mixture of fixed orders, under joint control or with one bit
+per laboratory and independent rotations. The least cost per use converges
+to the minimum Holevo information that the normalized one-use operator
+carries about the order chosen in advance.
+For three laboratories we give a fixed relative interior point where
+the saving below the linear cost grows as $\sqrt n$. For two
+laboratories the saving stays bounded at every fixed relative
+interior point.
+
+\subsection{Products, correlated uses and separate parties}
+
+\paragraph{The operations determine normalization.}
+The process-matrix formulation tests probabilities against local
+operations \cite[Eqs.~(3)--(5)]{OCB}. Its classical counterpart asks
+that the environment connecting outputs to inputs be consistent for
+all local stochastic maps \cite[Def.~3 and Theorem~1]{BW}. The
+multi-round formalism allows a laboratory to keep quantum memory
+between visits and describes the resulting linear constraints
+\cite[Theorems~1--2]{HO}. Our question is how little memory already
+determines those constraints. The answer holds for each prescribed
+tuple of lists, before any choice of permutations is allowed.
+
+Jia and Sakharwade give a product criterion and a correlated
+example \cite[Sec.~III, Eq.~(4), Prop.~2]{JS}. A general composition
+law respecting mixtures and agreeing with products for compatible
+orders is excluded by Allard Gu\'erin et al.\ \cite[Theorems~1--2]{Guerin}.
+A source can instead choose correlations for a given marginal.
+For independent powers, Tao's preprint \cite[Theorems~1--3]{Tao}
+uses blocking families and last-party elimination to test compatibility
+with a fixed order. It bounds distance in terms of normalization defects
+and uses signed deterministic combs to test the last active visit at
+each laboratory. Its finite test across lengths assumes that allowed schedules
+are closed under common restriction and relabeling. We give the support
+arguments in full and cite these parallels where they occur.
+Here even a highly correlated joint operator must normalize exactly.
+We estimate the distance of its marginal from a convex hull.
+
+\paragraph{Classical control can change the order.}
+Oreshkov and Giarmatzi distinguish a fixed permutation from a choice
+controlled by earlier events \cite[Sec.~III.G]{OG}. Their ancillary
+extension adds a shared input state \cite[Def.~III.3]{OG}. Repeated uses
+add outputs too. This difference lets a classically controlled circuit
+pass the ancillary test and fail the reuse test. The switch is a familiar
+test of causal nonseparability \cite[Sec.~IV]{Araujo}. Control noise
+\cite[p.~8, case~3]{Branciard} and restrictions on instruments across
+copies \cite[pp.~9--10]{Taddei} affect its interpretation. Our
+two-use obstruction allows mixed marginals and arbitrary correlations.
+
+\paragraph{Averaging identifies the marginal.}
+The analogy with shareability of states \cite[Theorem~1]{DPS}
+suggests symmetrizing a candidate and taking a limit. The ordinary
+state de Finetti theorem then supplies powers of states. The blocking
+criterion in \Lm{lm:block} and a squared moment show that each state
+in this representation almost surely fits one order. We infer a
+decomposition of the common marginal. We do not infer a decomposition
+of the supplied finite extension.
+
+Finite de Finetti estimates give product approximations for small
+symmetric reductions \cite[Theorem~II.7]{CKMR}. Linear constraints
+can be retained in suitable hierarchies \cite[Theorems~2.3--2.4]{Berta}.
+Here the list of constraints may differ between components. Our
+finite proof tests incompatible signals on disjoint groups of uses.
+The centered tests in \Lm{lm:center} have zero joint expectation.
+The conditional second moment in \Lm{lm:predict} then identifies an
+approximate order for the remaining marginal. The separate-party
+question needs a different argument. There a positive product test
+amplifies any weight outside the chosen class, even if the parties
+of different trials are interleaved.
+
+\paragraph{Organization.}
+Sections~\ref{sec:setting} and \ref{sec:results} specify the models
+and results. Sections~\ref{sec:orders} and \ref{sec:access} give the
+order tests and the bit construction. \Sec{sec:marginals} answers
+Jia and Sakharwade. \Sec{sec:switch} treats the two switches.
+Sections~\ref{sec:sample}--\ref{sec:schedules} quantify the role of
+scheduling. \Sec{sec:exchange} answers Costa, Barrett and Shrapnel.
+Sections~\ref{sec:rate} and \ref{sec:vote} establish the information
+rate and the majority example. The appendices give the sampled block
+bound, the finer cost estimates and the finite checks.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\node[box] (a) at (0,0) {Support\\\S\ref{sec:orders}};
+\node[greenbox] (b) at (3.75,0) {One bit, A\\\S\ref{sec:access}};
+\node[box] (c) at (8,1.25) {Marginals, switch D\\\S\S\ref{sec:marginals}--\ref{sec:switch}};
+\node[box] (d) at (8,-.25) {Finite bounds\\\S\S\ref{sec:sample}--\ref{sec:two}};
+\node[greenbox] (e) at (12.2,-.25) {Schedules, B\\\S\ref{sec:schedules}};
+\node[greenbox] (f) at (3.75,-1.85) {Exchangeability, C\\\S\ref{sec:exchange}};
+\node[greenbox] (g) at (8,-1.85) {Rate, E\\\S\ref{sec:rate}};
+\node[box] (h) at (12.2,-1.85) {Majority\\\S\ref{sec:vote}};
+\draw[arr] (a)--(b);
+\draw[arr] (a)|-(f);
+\draw[arr] (b)--(c);
+\draw[arr] (b)--(d);
+\draw[arr] (d)--(e);
+\draw[arr] (d)--(g);
+\draw[arr] (g)--(h);
+\draw[arr] (h)--(e);
+\end{tikzpicture}
+\caption{Proof dependencies. The majority construction supplies the
+three-laboratory lower bounds for A and B. The proof of C uses the support description
+of fixed orders without requiring the bit construction.}\label{fig:map}
+\end{figure}
+
+No statement here has been formalized in Lean.
+Appendix~\ref{app:checks} distinguishes the exact finite checks from
+the numerical evaluations.

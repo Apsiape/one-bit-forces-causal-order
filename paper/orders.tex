@@ -1,0 +1,206 @@
+\section{Input and output supports determine compatibility}\label{sec:orders}
+
+We first collect the support tests. They give a short proof of the
+qualitative part of \Th{th:A} and explain the change under synchronized
+access. The bit implementation follows in \Sec{sec:access}. The finite estimates will use the same tests on centered functions
+of many observations.
+
+\subsection{A basis adapted to normalization}
+
+\begin{definition}[Settings and supports]\label{df:basis}
+Choose a trace-orthogonal Hermitian basis on each individual port,
+consisting of the identity and traceless operators of operator norm one.
+In the classical case restrict to diagonal operators. Let $B_1,\ldots,B_N$
+be all nonidentity products on a site. Write
+\[
+ B_0=\id,\qquad E_j=B_j/\tr(B_j^2),\qquad
+ L_0=\sum_{j=1}^N\one{E_j}.
+\]
+Then $X=\sum_{j=0}^N E_j\tr(XB_j)$ in the chosen space.
+For a product on one or more sites let $I$ and $O$ denote the sets of
+laboratories with a nonidentity input and output factor respectively.
+Take unions over sites. A nonconstant term is \emph{forbidden} when
+$I\subseteq O$. It is \emph{excluded by $\pi$} when the last laboratory
+of $I\cup O$ in that order belongs to $O$.
+\end{definition}
+
+Terms here refer to basis directions. The coefficient tested by $B_j$
+is $\tr(XB_j)$, so our norm bounds refer to expectation values. We
+assume $N\ge1$ below. If every space is trivial the only state is the
+scalar one, which has zero cost and zero distance.
+
+\begin{lemma}[Normalization and last laboratory]\label{lm:support}
+A state on grouped spaces is valid exactly when all forbidden coefficients
+vanish. It belongs to $\mix_\pi^{[n]}$ exactly when all coefficients
+excluded by $\pi$ vanish. The latter equalities and trace one describe
+the affine hull of that ordered set.
+\end{lemma}
+\begin{proof}
+At each laboratory in $O$ perturb the depolarizing Choi matrix by
+$\epsilon_a$ times its local factor of the term. This direction has zero
+output partial trace, since at least one output factor is traceless.
+Small parameters of either sign preserve positivity. If $I\subseteq O$,
+every other laboratory contributes a scalar multiple of the identity.
+The coefficient of $\prod_{a\in O}\epsilon_a$ in \eqref{eq:valid}
+forces the specified expectation to vanish. Conversely, expand every
+channel about the depolarizing channel. Its difference is a linear
+combination of terms nontrivial on its output. Every nonconstant product
+in the expansion is forbidden. The constant contribution is one.
+
+For the second assertion, let $a$ be last. A nonidentity factor on $O_a$
+is excluded in every term that contains it. Its absence is equivalent to
+the identity factor in \eqref{eq:comb}. Tracing out $I_a$ then removes
+precisely the terms in which $a$ participates. The surviving terms must
+obey the preceding order. Induction proves both directions. The
+maximally mixed state admits a small perturbation in every permitted
+traceless direction, proving the affine assertion.
+\end{proof}
+
+These tests are the input-only support rule and the successive cut
+criterion \cite[Prop.~1]{JS}, \cite[Lemmas~1--2]{Tao}. In particular
+a signal containing its sender's input as well as its output can be
+allowed. A different laboratory still has to occur only on the input side.
+
+\begin{definition}[Blocking family]\label{df:block}
+A nonempty family $F\subseteq\{1,\ldots,N\}$ is blocking if
+$\bigcup_{j\in F} I(B_j)\subseteq\bigcup_{j\in F} O(B_j)$.
+Write $\F$ for all such families. For a real vector $v$ define
+\[
+ e_\pi(v)=\max_{j\ {\rm excluded\ by}\ \pi}|v_j|,\qquad
+ e(v)=\min_\pi e_\pi(v).
+\]
+An empty maximum is zero. For a state we use its vector of expectations
+and write $e_\pi(\rho)$ and $e(\rho)$.
+\end{definition}
+
+\begin{lemma}[Blocking criterion]\label{lm:block}
+A set of terms fits a common order precisely when it contains no blocking
+family. In particular,
+\begin{equation}\label{eq:block}
+ e(v)=\max_{F\in\F}\min_{j\in F}|v_j|.
+\end{equation}
+An incompatible set contains a blocking family of size at most $m$.
+\end{lemma}
+\begin{proof}
+The last participating laboratory of a compatible set must have an input
+and no output among its terms. This applies also to any nonempty subset.
+Conversely, if no subset blocks, choose such a laboratory, place it
+last and delete the terms involving it. Continue, inserting unused
+laboratories arbitrarily. The procedure produces an order. For the size
+bound take a blocking family and select one term for each laboratory
+in its output union that witnesses that output. The union of outputs is
+unchanged and the input union can only shrink. Finally apply the
+criterion to the set of terms with $|v_j|>u$ for each $u\ge0$. This gives
+\eqref{eq:block}, including ties.
+\end{proof}
+For independent powers the blocking obstruction, a bounded subfamily and
+last-party elimination also appear in \cite[Theorem~1, pp.~4--5]{Tao}.
+
+\begin{corollary}[Independent copies {\cite[Theorem~1]{Tao}}]\label{co:powers}
+A state has valid tensor powers of all lengths exactly when it belongs to
+$\ord$. Testing through length $m$ suffices.
+\end{corollary}
+\begin{proof}
+A blocking family of supported terms placed on distinct sites gives a
+forbidden coefficient equal to a product of nonzero numbers. Conversely
+the latest participating laboratory of any product of terms fitting one
+order has only input factors wherever it participates. This also proves
+that tensor products of different states fitting the same order retain
+that order.
+\end{proof}
+
+\subsection{A short infinite-length argument}
+
+\begin{lemma}[Finite reduction and symmetry]\label{lm:sym}
+The sets $\Ext_n$ are compact, convex and decreasing. Feasibility at
+fixed length is a semidefinite feasibility problem, or a linear one for
+classical systems. One may average an extension over all site permutations
+without changing its prescribed marginal or decreasing its entropy.
+\end{lemma}
+\begin{proof}
+The first support test of \Lm{lm:support} and the marginal equations are
+linear. Positivity and fixed trace give compactness before projecting
+onto a marginal. Site reduction inserts depolarizing channels, so every
+test of the smaller system is a test of the larger one. Permutations
+preserve the constraints. The entropy claim follows by concavity and
+unitary invariance.
+\end{proof}
+
+\begin{proposition}[Unlimited extension]\label{pr:infinite}
+Under Assumptions~\ref{as:finite} and \ref{as:joint},
+$\rho\in\Ext_n$ for arbitrarily large $n$ if and only if $\rho\in\mix$.
+\end{proposition}
+\begin{proof}
+If $\rho=\sum_\pi\lambda_\pi R_\pi$ as in \eqref{eq:roof}, choose
+\begin{equation}\label{eq:static}
+ \Om^{\rm stat}_n=\sum_\pi\lambda_\pi R_\pi^{\otimes n}.
+\end{equation}
+Corollary~\ref{co:powers} makes this a mixture of aggregate orders. Discarding
+any $n-1$ sites returns $\rho$.
+
+In the other direction, symmetrize a sequence of extensions of increasing
+lengths. At each fixed length $k$ their first $k$ sites belong to a compact
+state space. A diagonal subsequence converges for every $k$. These limits
+are permutation invariant, consistent by partial trace and valid under
+joint control. By the ordinary state de Finetti theorem
+\cite[Theorem~7]{CBS}, they are $\int \sigma^{\otimes k}\,d\mu(\sigma)$
+with a single probability measure on states. For classical spaces one
+can dephase the representation site by site.
+
+For any $F\in\F$ put each member on one site and repeat the whole list
+on fresh sites. This is a forbidden product, whence
+\[
+ 0=\int\left(\prod_{j\in F}\tr(\sigma B_j)\right)^2d\mu(\sigma).
+\]
+All factors are real. There are finitely many families, so almost surely
+the support of $\sigma$ contains none of them. By \Lm{lm:block} and
+\Lm{lm:support}, $\sigma\in\ord$ almost surely. Its mean is the prescribed
+$\rho$, which lies in the compact convex hull $\mix$.
+\end{proof}
+
+The proof uses the same square-of-a-constraint principle as the
+constrained representation in \cite[Theorem~8]{CBS}. The constraints
+here are products of coefficients, so different factors of the
+representation may obey different orders. The argument passes to
+a limit. It gives no rate for a finite extension.
+
+\begin{corollary}[Stronger discard]\label{co:discard}
+The unlimited-extension criterion is unchanged if every product of
+local channels on the unused sites must return the prescribed marginal,
+even allowing the unused sites to be grouped within each laboratory.
+\end{corollary}
+\begin{proof}
+Necessity follows by taking the depolarizing channels. In each branch
+of \eqref{eq:static}, contraction on the discarded sites gives scalar
+one by grouped validity of that branch. The branch weights therefore
+survive unchanged.
+\end{proof}
+
+\subsection{A common sequence removes the obstruction}
+
+\begin{proposition}[Synchronized repetition]\label{pr:sync}
+Under Assumptions~\ref{as:finite} and \ref{as:visits} with synchronized lists, $\rho^{\otimes n}$
+passes every allowed test if $\rho$ is valid. Its marginal is $\rho$
+and its total correlation is zero.
+\end{proposition}
+\begin{proof}
+At the last step trace the outgoing memories. The contraction of the
+last process with the resulting local channels is a linear functional
+on the tensor product of the incoming memory spaces, viewed as operator
+spaces. On every product of memory states this functional is one,
+since inserting the states gives a product of ordinary channels at that
+site. Products of density matrices span the Hermitian operator space,
+so this functional is the trace on the joint memory. It can therefore
+be replaced by a trace even when the memories are correlated with one
+another or with earlier degrees of freedom. This removes the last site
+without changing the normalization problem for the preceding ones.
+Iteration gives one. The marginal and entropy identities follow from
+the product.
+\end{proof}
+
+The same conclusion is stated in
+\cite[Sec.~7]{Tao}. Agreement of the sequences matters. If Alice
+visits the second use first and Bob visits the first use first, the left
+connections of \Fig{fig:access} are available. For two noiseless classical
+bit links in opposite directions, copying around that loop gives two
+fixed points, so the sum in \eqref{eq:valid} is two.

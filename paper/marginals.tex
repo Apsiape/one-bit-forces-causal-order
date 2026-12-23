@@ -1,0 +1,127 @@
+\section{The marginal question of Jia and Sakharwade}\label{sec:marginals}
+
+Jia and Sakharwade give a correlated process with the requested
+reductions after their Eq.~(4) \cite[Sec.~III, p.~4]{JS}.
+Their discussion ends with this question
+\cite[Sec.~IV, p.~6 of the preprint]{JS}.
+\begin{quote}
+“When is this true in general?”
+\end{quote}
+
+They group the matched parties, allowing arbitrary channels there.
+The question is when a global process has the desired individual
+reductions, even if the product fails. For one prescribed process
+repeated without limit, the answer is exactly $\rho\in\mix$.
+A draw of the order held fixed throughout \eqref{eq:static} gives all
+the marginals. Necessity follows from \Prop{pr:infinite}. Requiring
+the joint process itself to be an independent product would instead
+give $\rho\in\ord$ by Corollary~\ref{co:powers}. The same distinction
+applies to the bit tests of \Th{th:span}.
+
+\subsection{A finite list admits an exact witness test}
+
+At a fixed length replace the common state in \As{as:marg} by
+the given list. The dual test uses the prescribed marginals alone. As in the rest
+of this section, reductions are by depolarizing discard. Write
+$\mathcal Z_r$ for the real span of all grouped forbidden terms on
+$r$ labels and $H_i^{(i)}$ for $H_i$ placed on label $i$ with
+identities elsewhere.
+
+\begin{proposition}[Compatibility at fixed length]\label{pr:list}
+A list $\rho_1,\ldots,\rho_r$ has a global process under joint
+control exactly when for every list of Hermitian observables $H_i$
+and every $Z\in\mathcal Z_r$,
+\begin{equation}\label{eq:list}
+ \sum_{i=1}^r\tr(H_i\rho_i)
+ \le\lambda_{\max}\left(\sum_{i=1}^r H_i^{(i)}+Z\right).
+\end{equation}
+For diagonal processes one may restrict to diagonal observables.
+\end{proposition}
+\begin{proof}
+A global state has zero expectation against $Z$ by \Lm{lm:support}.
+Evaluating the observable on that state gives necessity.
+
+For sufficiency, map the compact convex set of all states to their
+$r$ marginals together with their orthogonal projection onto
+$\mathcal Z_r$. The desired point is $(\rho_1,\ldots,\rho_r,0)$.
+If it is absent, strict separation gives a linear functional with
+coefficients $(H_1,\ldots,H_r,Z)$ larger there than its maximum over
+the image. The maximum over states is the largest eigenvalue on
+the right of \eqref{eq:list}. This contradicts the hypothesis.
+The diagonal argument uses the probability simplex in place of the
+state space.
+\end{proof}
+
+This is a finite semidefinite test. Its primal form consists of
+positivity, trace one, the given marginal equations and the zero
+coefficients. The size grows with the list. In particular, testing
+the individual marginals separately would miss a joint obstruction.
+
+\begin{proposition}[Two incompatible ordered marginals]\label{pr:opposite}
+The two process states $(\id+U)/16$ and $(\id+V)/16$ are individually
+ordered and have no common two-use extension.
+\end{proposition}
+\begin{proof}
+The terms pass respectively the forward and reverse tests and both
+states are positive. In \eqref{eq:list} take $H_1=U$, $H_2=V$
+and $Z=-U_1V_2$. The left side is two. The observable on the right
+is $\id-(\id-U_1)(\id-V_2)\le\id$, giving a violation.
+\end{proof}
+
+\subsection{Repeated lists require common order probabilities}
+
+There is a simpler answer if each of several different processes is
+wanted in arbitrarily many positions. Individual membership in the
+hull then has to hold with compatible decompositions.
+
+\begin{theorem}[A list repeated without limit]\label{th:catalogue}
+Fix $r$ one-use processes on the given laboratories. A joint process
+with $q$ occurrences of each prescribed marginal exists for arbitrarily
+large $q$ exactly when there is one probability vector $(p_\pi)_\pi$
+such that
+\begin{equation}\label{eq:common}
+ \rho_i=\sum_\pi p_\pi R_{i,\pi},\qquad
+ R_{i,\pi}\in\mix_\pi\qquad(1\le i\le r).
+\end{equation}
+The same answer holds under the bit tests of \Th{th:span}.
+\end{theorem}
+\begin{proof}
+Given \eqref{eq:common}, choose $\pi$ once. Conditional on $\pi$
+take independent factors of each requested type. Products within
+one order obey the grouped order test, and each marginal is correct.
+
+Conversely, group the $qr$ labels into $q$ blocks, one occurrence of
+each type per block. Regard each block as one enlarged use. The
+laboratories still have joint control over exactly the same ports.
+Average over simultaneous permutations of the blocks. The resulting
+block marginal $T_q$ is identical at each block and has the prescribed
+internal reductions $\rho_i$. Along an increasing sequence of available
+lengths choose a subsequence with $T_q\to T$. For every fixed $k$,
+$T_q$ eventually belongs to the compact set $\Ext_k$ for the enlarged
+spaces, by \Lm{lm:sym}. Therefore $T$ belongs to the intersection for
+these spaces. \Prop{pr:infinite} gives a mixture of orders for $T$.
+Reducing each component to its $i$th label preserves that component's
+order by \Lm{lm:support}. The weights are the same for every $i$.
+Finally \Th{th:span} applies to the original $qr$ visits.
+\end{proof}
+
+\begin{corollary}[Arbitrary finite requests]\label{co:catalogue}
+For any collection of processes on the fixed spaces, every finite
+list drawn from the collection, with repetitions, is compatible under
+joint control exactly when one order distribution works throughout
+the collection.
+\end{corollary}
+\begin{proof}
+For a fixed marginal the feasible probability vectors in
+\eqref{eq:common} form a closed subset of the compact probability
+simplex, by compactness of the ordered sets. The hypothesis and
+\Th{th:catalogue} give the finite intersection property. A vector in
+the intersection supplies every list by the same conditional product
+construction.
+\end{proof}
+
+At a single length the shared distribution is sufficient but can be
+unnecessary. For example, \Prop{pr:flag} gives two equal marginals
+outside $\mix$ with a joint extension. In contrast, when all repetitions
+are required the order weights in \eqref{eq:common} are the only
+information that the different decompositions must share.

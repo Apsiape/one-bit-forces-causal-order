@@ -1,0 +1,242 @@
+\section{Restricted visit orders give sharp distance bounds}\label{sec:schedules}
+
+There are two different restrictions to consider. A displacement
+limit still permits every permutation in a short window.
+\Th{th:window} uses this window for the upper bound and separated
+blocks for matching lower bounds. A single prescribed pair may permit
+no choices at all. \Th{th:prescribed} uses intervals in an oppositely
+visited subsequence to sum the witness of \Lm{lm:completion}.
+
+We use Assumptions~\ref{as:finite}--\ref{as:visits} with a bit or
+more. On any selected labels an allowed tuple induces a tuple by
+deletion. The reduction passes the induced tests. Indeed inserting
+identity factors on the deleted labels preserves the last active
+visits in \Def{df:last}. This operation requires no symmetry.
+
+\subsection{Separated groups can share one visit order}
+
+\begin{lemma}[Separated groups]\label{lm:separate}
+Partition some of the labels into groups visited in the same
+group order by all laboratories. Within a group the visits may be
+arbitrary. Put an independent grouped-valid process on each group
+and maximally mixed ports elsewhere. Additional input flags may be
+fixed arbitrarily in a product state. The result passes the sequential
+tests with arbitrary memory. Mixtures over such constructions pass too.
+\end{lemma}
+\begin{proof}
+Expand in a product basis treating flags as distinct input wires.
+In a supported term take the latest group with a nonidentity factor
+away from the flags. Grouped validity supplies a laboratory having
+input but no output there. Its last active visit is input-only, even
+if later flags are active. Earlier groups precede this input at that
+laboratory. A term containing only flags also has no output.
+Thus no forbidden coefficient for the lists occurs. Apply \Th{th:row}
+and linearity.
+\end{proof}
+
+\begin{lemma}[A marked Pauli process]\label{lm:marked}
+Add a binary input $g$ at $A$. For $0<a\le1$, let
+\[
+ \xi_a=a\proj{1}_g\otimes\rho_{4/7}
+          +(1-a)\proj{0}_g\otimes\id/16.
+\]
+Then $\dist_1(\xi_a,\mix)\ge a/[7(1+\sqrt2)]$.
+\end{lemma}
+\begin{proof}
+The observable $\proj{1}_g\otimes(S_{\rm P}-\id)$ has norm
+$1+\sqrt2$. In order $AB$ the $V$ term still vanishes with the flag,
+and $U\le\id$. In order $BA$ interchange the terms. The expectation
+on $\xi_a$ is $a/7$ by \Prop{pr:inversion}. Apply trace-norm duality.
+\end{proof}
+
+For independent displacement at most $w$, select one residue class
+modulo $2w+1$ uniformly and activate all its labels. Use flag one
+and $\rho_{4/7}$ there, flag zero and white noise elsewhere. Two
+active labels differ by more than $2w$, so their relative order
+cannot change. \Lm{lm:separate} applies with singleton groups.
+Every label, including an endpoint, has marginal $\xi_{1/(2w+1)}$.
+The construction works at every length with the same $w$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.83cm,y=1cm]
+\foreach \x in {1,...,13}{
+ \node at (\x,1.53) {\x};
+ \foreach \y in {.75,0}{\draw[ink!35,fill=ink!4] (\x-.35,\y-.25) rectangle (\x+.35,\y+.25);}
+}
+\foreach \x in {1,6,11}{\fill[teal] (\x-.35,.5) rectangle (\x+.35,1);}
+\foreach \x in {1,2,3,8,9,10}{\fill[teal] (\x-.35,-.25) rectangle (\x+.35,.25);}
+\node[anchor=east] at (.34,1.53) {label};
+\node[anchor=east] at (.34,.75) {two labs};
+\node[anchor=east] at (.34,0) {three labs};
+\draw[<->,rust,thick] (3.65,-.55)--node[below]{four unused labels}(7.35,-.55);
+\end{tikzpicture}
+\caption{One phase of the constructions for $w=2$. The marked
+labels in the first row cannot cross. In the second row visits can
+change order inside each marked block. All cyclic phases of the
+pattern have equal weight.}\label{fig:separated}
+\end{figure}
+
+\subsection{Three laboratories keep the square-root scale}
+
+Use the binary records of \Def{df:examples}. On a group of $\ell$
+labels, first obtain all sends $z_i$ from $A$. If their sum is positive
+choose $B$ before $C$, otherwise $C$ before $B$, breaking a tie fairly.
+Give the earlier laboratory independent fair inputs and let the later
+laboratory receive perfect copies of the earlier outputs. Give $A$
+independent fair inputs. This is the perfect transmission case of
+\Prop{pr:perfect}. It is grouped valid because after $A$ acts the two
+remaining channels are called successively in the chosen order.
+
+\begin{lemma}[A witness with three input flags]\label{lm:flags}
+Let $g_A,g_B,g_C\in\{0,1\}$ be input flags. With $X=bk$, $Y=cj$,
+define the diagonal observables
+\[
+  V_0=(1+z)X+(1-z)Y-1,\qquad
+  V_g=g_A V_0-2\bigl(|g_A-g_B|+|g_A-g_C|\bigr).
+\]
+Then $\op{V_g}\le7$ and $\tr(V_g R)\le0$ for $R\in\mix$.
+With all flags one, every marginal of the perfect transmission
+construction has score
+\[
+ \gamma_\ell=\frac{\E|\sum_{i=1}^{\ell}z_i|}{\ell}
+ =2^{1-\ell}\binom{\ell-1}{\lfloor(\ell-1)/2\rfloor}
+ =\Theta(\ell^{-1/2}).
+\]
+\end{lemma}
+\begin{proof}
+The norm follows from $|V_0|\le3$. If $B$ precedes $C$, use $X\le1$
+and replace $g_A$ by $g_B$ on the other term at a pointwise cost at
+most $2|g_A-g_B|$. This gives
+\[
+ V_g\le g_Az+g_B(1-z)Y .
+\]
+The first summand has zero mean because it uses the output at $A$
+with only its own input. In the second, the latest active laboratory
+is $C$ or $A$, with output. Expand the flags in the diagonal basis
+and use \Lm{lm:support}. For $C$ before $B$ the bound is
+$-g_Az+g_C(1+z)X$, again of zero mean. This accounts for any
+correlations the flags might have in a competing ordered process.
+
+For the construction, the active product sign is one and the other
+has conditional mean zero. Averaging $V_0$ over positions thus gives
+the signed majority decision times the mean vote. The expected value
+is the absolute sum divided by $\ell$, and symmetry gives the same
+score at each position. \Lm{lm:vote} evaluates the binomial sum.
+\end{proof}
+
+\begin{theorem}[Independent displacement limits]\label{th:window}
+For displacement $w=w_n$ and $b_n=\min(n,w+1)$, the distance is
+at most $A_0/\sqrt{b_n}$, or $2/b_n$ for two laboratories. The
+exponents are sharp in fixed spaces for $m\ge3$ and $m=2$ respectively.
+\end{theorem}
+\begin{proof}
+Choose $b_n$ consecutive labels. Every permutation within this
+window is allowed while fixing the other labels. The reduced state
+is therefore a joint extension by \Th{th:span}. Apply \Th{th:finite}
+or \Th{th:pair}.
+
+If $w+1\ge n$, the joint examples of \Prop{pr:flag} and
+\Prop{pr:perfect} already give the lower bounds. If $w+1<n$, use
+the singleton construction above for two laboratories.
+By \Lm{lm:marked} its distance is at least
+$1/[7(1+\sqrt2)(2w+1)]$.
+
+For three laboratories, take blocks of $\ell=w+1$ active labels
+separated by $2w$ inactive labels as in \Fig{fig:separated}.
+Choose a uniform phase of this periodic pattern on the integers.
+On each active block put an independent perfect transmission process.
+For a block cut by the boundary of $[1,n]$, take the reduction of
+the full block. All flags are one on active labels and zero elsewhere.
+Supply white noise on the other inactive wires. The active blocks
+cannot cross. Grouped validity survives reduction, so \Lm{lm:separate}
+applies. Every label has the same marginal and its score is
+\[
+ \frac{w+1}{3w+1}\gamma_{w+1}.
+\]
+Divide by seven and apply \Lm{lm:flags}. Extra laboratories can
+have independent maximally mixed ports, since restriction of an
+order to the original three preserves compatibility.
+\end{proof}
+
+\subsection{A single prescribed pair is governed by its longest reversal}
+
+Read the labels in $A$'s order and replace each by its rank in $B$'s
+order. The number $L=L_n$ in \Def{df:schedules} is the longest
+strictly decreasing subsequence length of this permutation.
+On these $L$ labels $A$ visits $1,\ldots,L$ and $B$ visits
+$L,\ldots,1$ after renaming. Only this relative order is used.
+
+\begin{lemma}[Interval sum]\label{lm:interval}
+On the reversed labels use $w,T,X,Y$ from \Lm{lm:completion} and
+put $D_i=\id-T_i$. Then
+\[
+  L\tr(w\rho)+1-\left\langle\prod_{i=1}^L D_i\right\rangle\ge0 .
+\]
+\end{lemma}
+\begin{proof}
+For each $i<j$ take the expectation of the positive product
+\[
+ (T_i+Y_i)\left(\prod_{i<k<j}D_k\right)(T_j+X_j).
+\]
+The crossed term has zero expectation. Its last active visit at $A$
+is $j$, with output, and at $B$ it is $i$, with output. The intervening
+factors contain only inputs. This is exactly \Th{th:row}. Including
+input factors outside the interval could destroy this inference.
+
+Sum the expressions and add the nonnegative boundary contributions
+\[
+ \sum_i\left\langle(T_i+Y_i)\prod_{k>i}D_k\right\rangle+
+ \sum_j\left\langle\prod_{k<j}D_k(T_j+X_j)\right\rangle .
+\]
+The multiplier of $Y_i$ is identity by expanding according to the
+next $T$ to its right, or none. The same holds for $X_j$ to the left.
+For the remaining terms use the binary measurement $T_i,D_i$ on each
+label. An outcome with $s\ge1$ successes contributes $s-1$ consecutive
+pairs and two boundaries. An empty outcome contributes zero. Their
+total expectation is therefore $\sum_i\langle T_i\rangle+1-
+\langle\prod_iD_i\rangle$. Each marginal is valid by depolarizing
+the other visits. Combining terms by \Lm{lm:completion} proves the
+inequality.
+\end{proof}
+
+\begin{theorem}[Prescribed pair]\label{th:prescribed}
+Every common marginal for the given two lists satisfies
+$\dist_1(\rho,\mix)\le 2/L$. On the fixed wires of \Lm{lm:marked}
+the distance can be at least $1/[7(1+\sqrt2)L]$.
+\end{theorem}
+\begin{proof}
+By \Lm{lm:interval}, $\tr(w\rho)\ge-1/L$. Substitute the definition
+of $w$ and take the supremum over Hermitian contractions as in
+\Th{th:pair}.
+
+For the lower bound assign to each label the length of the longest
+decreasing subsequence ending there. Two labels with the same value
+must be visited in the same relative order. An inversion would extend
+the earlier subsequence by one. Choose a value uniformly from
+$1,\ldots,L$ and activate all its labels using the marked Pauli
+construction. The active labels are synchronized and the other flags
+add only inputs. \Lm{lm:separate} applies. The activation probability
+at each label is $1/L$, so \Lm{lm:marked} gives the bound.
+\end{proof}
+
+\begin{corollary}[Unlimited reuse under the two restrictions]\label{co:schedule}
+If the displacement limits or, in the prescribed pair model, the
+longest reversals are unbounded, the indefinitely reusable set is
+$\mix$. A bounded sequence in either model admits a common exterior
+marginal on suitable fixed quantum spaces.
+\end{corollary}
+\begin{proof}
+In the unbounded case take a subsequence along which $b_n$ or $L_n$
+tends to infinity. The upper bounds and closedness give necessity.
+The construction \eqref{eq:static} gives sufficiency. For $w_n\le W$
+use the singleton pattern for $W$ at every length. For $L_n\le M$
+draw uniformly from $M$ values in \Th{th:prescribed}, including
+unused values. The marginal is always $\xi_{1/M}$. Idle laboratories
+extend the displacement example as needed.
+\end{proof}
+
+A single cyclic shift relative to another list has at most two
+increasing runs, hence $L\le2$. By contrast, allowing each laboratory
+to choose any cyclic shift forces joint normalization. The order
+of quantifiers over the source and the schedules is essential.

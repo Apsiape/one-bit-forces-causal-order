@@ -1,0 +1,75 @@
+\section{A boundary estimate for every classical marginal}\label{app:face}
+
+The entropy of a fixed finite alphabet is uniformly continuous, but
+the one-use envelope optimizes over decompositions with a prescribed
+barycenter. Near a face, continuity of entropy alone does not control
+how the optimum changes with that constraint. We give a one-sided
+estimate sufficient for the rate of convergence.
+
+\begin{lemma}[Deleting vertices off a face]\label{lm:face}
+For a fixed classical $P\in\mix$ and $P'\in\mix$ with
+$\epsilon=\one{P'-P}$ sufficiently small and positive,
+\[
+ \en(P')\le\en(P)+O_P\bigl(\epsilon\logb(1/\epsilon)\bigr)
+ \qquad(\epsilon\downarrow0).
+\]
+\end{lemma}
+\begin{proof}
+Each $\mix_\pi$ is the intersection of a finite simplex with an affine
+space, hence a polytope. Let $V$ be the finite union of their vertex
+sets, retaining order labels. Its convex hull is $\mix$. Let $F$
+be the smallest face of $\mix$ containing $P$. Then $P$ lies in its
+relative interior. On $F$ the bounded concave function $\en$ has a
+supporting affine majorant there, relative to $F$. The resulting
+one-sided change on the face is $O_P(\epsilon)$. This handles $F=\mix$.
+
+Otherwise take an affine $f\ge0$ on $\mix$ whose zero set there is
+$F$, for instance a sum of the facet slacks vanishing at $P$.
+Its minimum $\alpha$ on $V\setminus F$ is positive. Expand each
+component of an optimal decomposition for $P'$ into vertices of its
+own ordered polytope. The total weight $w$ outside $F$ obeys
+\[
+ \alpha w\le f(P')=f(P')-f(P)=O_P(\epsilon).
+\]
+Delete those vertices and normalize the remaining weights, grouping
+by order as before. The barycenter $P''$ is in $F$ and has
+$\one{P''-P'}\le2w$.
+
+For clarity, the entropy being compared is conditional on the order,
+without conditioning on the vertex. The original joint law of order
+and record is the mixture of the retained and deleted laws with weights
+$1-w,w$. Its distance from the retained law is at most $2w$, also
+after marginalizing the record. Apply the finite-alphabet entropy
+continuity bound \cite[Theorem~1]{Aud} to those two entropies and
+subtract. The change in conditional entropy is
+$O_P(w\logb(1/w))$ at small $w$, interpreted as zero at $w=0$.
+The retained conditional entropy is at most $\en(P'')$. The supporting
+majorant on $F$ now proves the estimate.
+\end{proof}
+
+\begin{proposition}[Classical boundary ceiling]\label{pr:boundary}
+Under Assumptions~\ref{as:finite} and \ref{as:joint} in the classical
+model, every fixed $P\in\mix$ satisfies
+\[
+ 0\le\Delta_n(P)=O_P(\sqrt n\log(n+1)).
+\]
+The order of growth is attained with three binary laboratories.
+\end{proposition}
+\begin{proof}
+Use the two-block proof of \Th{th:entropy} in the diagonal space.
+In each direction the conditional records $T_Y$ have mean $P$, and
+the repaired ordered laws $R_Y$ satisfy
+$\E\one{R_Y-T_Y}\le R_0 Q_0/\sqrt n$ for $n\ge4N$. The continuity
+bound for alphabet size $D\ge2$ is
+$|H(R)-H(T)|\le h_2(q)+q\logb(D-1)$ for
+$q=\one{R-T}/2$ \cite[Theorem~1]{Aud}. Concavity in $q$ bounds the
+mean error by $O(n^{-1/2}\log(n+1))$ at fixed spaces.
+
+Writing $P'=\E R_Y$, we have $\one{P'-P}\le R_0Q_0/\sqrt n$ and
+$\E H(R_Y)\le\en(P')$ by grouping labels. Apply \Lm{lm:face} or use
+equality when $P'=P$. This bounds each conditional mean entropy by
+$\en(P)+O_P(n^{-1/2}\log(n+1))$. The cost of the count label in
+\eqref{eq:splitent} is at most $N\logb(n+1)$. Summing over sites
+proves the ceiling. The case $D=1$ is immediate, and
+\Prop{pr:edge} supplies sharpness.
+\end{proof}

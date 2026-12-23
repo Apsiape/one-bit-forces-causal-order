@@ -1,0 +1,204 @@
+\section{The optimal vote through the constant term}\label{sec:opt}
+
+Could a process use both downstream records to improve on the vote?
+We first reduce any competitor to a conditional distribution of just
+two vectors. Its mixed moments vanish. Positivity then gives a binary
+decomposition for those vectors alone. A tangent bound shows that
+randomizing the vote more delicately can change the saving by only
+$O(n^{-1/2})$ for the interior example.
+
+\subsection{An upper bound valid for every joint process}
+
+\begin{lemma}[Conditional additive form]\label{lm:additive}
+For any valid joint classical law on the three binary laboratories,
+condition on the entire send vector $Z$ of $A$. The density of
+$(X^n,Y^n)$ relative to uniform has the form
+\begin{equation}\label{eq:additive}
+ f_Z(x)+g_Z(y),\qquad f_Z,g_Z\ge0 .
+\end{equation}
+Consequently, conditional on $Z$, a binary label $D_b$ exists such
+that in branch one $Y^n$ is uniform independent of $X^n$, and in branch
+zero $X^n$ is uniform independent of $Y^n$.
+\end{lemma}
+\begin{proof}
+For nonempty index sets $S,T$ consider the character
+$\prod_{s\in S}X_s\prod_{t\in T}Y_t$. Both downstream outputs occur,
+and the only input laboratories are downstream. Multiplying by any
+character of $Z$ leaves the term forbidden. This remains true for
+overlapping $S,T$ because $bk$ and $cj$ involve disjoint ports.
+All the conditional mixed moments therefore vanish by Walsh inversion
+on $Z$. Walsh inversion on the downstream vectors leaves a constant
+and separate functions of $x$ and $y$. Assign the constant to either
+function. The minimum of the sum equals the sum of the minima and
+is nonnegative. Subtract $\min f_Z$ from the first function and add
+it to the other. Both are now nonnegative. Their uniform averages
+sum to one and serve as branch probabilities. Normalize each nonzero
+function to obtain the assertion.
+\end{proof}
+
+\begin{lemma}[Variational upper bound]\label{lm:splitvote}
+With $G$ from \eqref{eq:G}, define
+\begin{equation}\label{eq:variational}
+ V_n=\max_p \left\{ n[G(\ell)-G(1/2)]+\E h_2(p(Z))\right\},
+ \qquad \ell=\tfrac12+\E[S_n p(Z)]/n .
+\end{equation}
+The maximum is over the kernels of \Def{df:vote} with $a\le\ell\le1-d$.
+Then $\Delta_n(P_{a,d})\le V_n$ even allowing arbitrary quantum
+extensions of this diagonal law.
+\end{lemma}
+\begin{proof}
+Dephase by \Lm{lm:diagonal} and take a maximum-entropy extension.
+Average over site permutations and the symmetry that exchanges $B,C$
+and flips every $Z_r$. These maps preserve the marginal and validity,
+and entropy does not decrease. The resulting distribution of
+$Z,X^n,Y^n$ has both symmetries. Take the split of \Lm{lm:additive}
+and average the labeled law over the same symmetries, interchanging
+the labels on a flip. The required uniform factors in each branch
+survive averaging. Thus $p(Z)=\Pr(D_b=1\mid Z)$ has the asserted
+symmetries.
+
+Given $Z_r=z$, the inactive mean of $X_r$ is zero, so its active
+mean is $s(z)/w_z$. Likewise the active mean of $Y_r$ is
+$s(-z)/(1-w_z)$. These are forced by the marginal, irrespective of
+how the split was chosen. In particular their magnitudes bound the
+feasible range of $\ell$. Conditional subadditivity and removal of
+conditioning on the other $Z$ coordinates give
+\[
+ H(X^n,Y^n\mid Z,D_b)
+ \le\sum_{r=1}^n\bigl[H(X_r\mid Z_r,D_b)+H(Y_r\mid Z_r,D_b)\bigr]
+ = n[1+G(\ell)] .
+\]
+The remaining $i^n,b^n,c^n$ cost at most $3n$ bits, and $H(Z)=n$.
+Adding the label costs $\E h_2(p(Z))$. Subtract $n[5+G(1/2)]$
+to obtain \eqref{eq:variational}.
+\end{proof}
+
+We used a decomposition of a reduced classical distribution. Nothing
+in the upper bound requires an order implementation for the original
+process. In particular \eqref{eq:additive} follows from normalization
+and positivity even if the full process has no sequential realization.
+
+\subsection{A tangent at the majority choice}
+
+\begin{lemma}[Cost of softening the vote]\label{lm:tangent}
+For the interior law $(a,d)=(1/4,1/8)$ and sufficiently large $n$,
+\begin{align}
+ 0\le V_n-n[G(\ell_v)-G(1/2)]
+ &\le \E\logb(1+2^{-G'(\ell_v)|S_n|})\nonumber\\
+ &=O(n^{-1/2}).\label{eq:tangent}
+\end{align}
+\end{lemma}
+\begin{proof}
+The majority kernel is feasible. Concavity bounds $G$ by its tangent
+at $\ell_v$. Put $\beta=G'(\ell_v)$. The excess for a kernel $p$ is
+at most
+\[
+ \E\left[h_2(p(Z))+
+       \beta\bigl(S_np(Z)-\max(S_n,0)\bigr)\right].
+\]
+For a given sum $s$, maximizing $h_2(q)+\beta sq$ on $[0,1]$ gives
+$\logb(1+2^{\beta s})$ by differentiation. Subtract
+$\beta\max(s,0)$ to obtain \eqref{eq:tangent}.
+Differentiating \eqref{eq:G} gives
+\begin{equation}\label{eq:deriv}
+ G'(\ell)=\frac12\logb
+ \frac{1-d^2/(1-\ell)^2}{1-a^2/\ell^2}.
+\end{equation}
+Thus $\beta\to\tfrac12\logb(5/4)>0$. The largest atom of $S_n$ is
+$O(n^{-1/2})$ by Stirling's formula. For every $\beta$ above a fixed
+positive lower bound, the sum of $\logb(1+2^{-\beta |s|})$ over all
+integers $s$ is bounded by a common geometric sum. Multiplication by
+the largest atom proves the estimate.
+\end{proof}
+
+\begin{theorem}[The rational interior point]\label{th:expansion}
+For $P_{1/4,1/8}$, the exact rate is
+\[
+ C=\tfrac12[h(3/8)+h(1/8)-h(1/2)-h(1/4)]
+   =0.0595127567\ldots\ \text{bits}.
+\]
+Along both parities the optimal saving satisfies
+\begin{equation}\label{eq:C}
+ \Delta_n=\frac{\logb(5/4)}{2\sqrt{2\pi}}\sqrt n
+       -\frac{1}{5\pi\ln 2}+O(n^{-1/2}).
+\end{equation}
+\end{theorem}
+\begin{proof}
+The rate is \eqref{eq:roofvote}. The majority lower bound and the
+variational and tangent bounds together give
+\[
+ \Delta_n=n[G(\ell_v)-G(1/2)]+O(n^{-1/2}).
+\]
+For both parities, the bias in \eqref{eq:vote} is
+$(2\pi n)^{-1/2}+O(n^{-3/2})$. The third derivative is bounded in
+a neighborhood of $1/2$. Taylor expansion therefore gives
+\[
+ \Delta_n=\frac{G'(1/2)}{\sqrt{2\pi}}\sqrt n+
+           \frac{G''(1/2)}{4\pi}+O(n^{-1/2}).
+\]
+By \eqref{eq:deriv}, the first derivative is $\tfrac12\logb(5/4)$,
+and the constant is
+\[
+ -\frac{2}{\pi\ln 2}
+  \left(\frac{a^2}{1-4a^2}+\frac{d^2}{1-4d^2}\right)
+ =-\frac{2}{\pi\ln 2}\left(\frac1{12}+\frac1{60}\right)
+ =-\frac1{5\pi\ln 2}.
+\]
+This gives \eqref{eq:C}.
+\end{proof}
+
+\begin{proposition}[The boundary law]\label{pr:edge}
+For $a=1/2,d=1/8$,
+$\Delta_n=\sqrt n\logb n/(4\sqrt{2\pi})+O(\sqrt n)$.
+\end{proposition}
+\begin{proof}
+Feasibility forces $1/2\le\ell\le\ell_v$. For all large $n$ the
+function $G$ increases on this interval by \eqref{eq:deriv}. The
+variational bound therefore exceeds the majority lower bound by at
+most one bit. At $\ell=1/2+\epsilon$ the error probability of the
+first active binary channel is $\epsilon/(2\ell)$, with weighted
+probability $\epsilon/2$. Expanding its entropy at zero, with the
+other term differentiable, gives
+\[
+ G(1/2+\epsilon)-G(1/2)
+  =\tfrac{\epsilon}{2}\logb(1/\epsilon)+O(\epsilon)
+ \qquad(\epsilon\downarrow0).
+\]
+Insert $\epsilon=\ell_v-1/2$ from \eqref{eq:vote}.
+\end{proof}
+
+The extra logarithm comes from a zero of an ordered component.
+Every entry of the one-site record is positive. Thus full support of
+the marginal alone cannot replace relative interior in \Th{th:rate}.
+
+\subsection{A scalar formula beyond the constant term}
+
+\begin{proposition}[Randomized optimum]\label{pr:soft}
+For $P_{1/4,1/8}$ and sufficiently large $n$, the unique maximizer in
+\eqref{eq:variational} satisfies
+\begin{equation}\label{eq:soft}
+ p(Z)=\frac{1}{1+2^{-G'(\ell)S_n}},\qquad
+ \ell=\tfrac12+\E[S_np(Z)]/n.
+\end{equation}
+There is $c>0$ such that $0\le V_n-\Delta_n=O(e^{-cn})$.
+\end{proposition}
+\begin{proof}
+The right side for $\ell$ after substitution is continuous and
+nonincreasing on $[1/2,\ell_v]$. Indeed the expectation of
+$S_n/(1+2^{-\beta S_n})$ increases with $\beta$ and $G'$ decreases.
+At $1/2$ the proposed value is larger than $1/2$ and at $\ell_v$
+it is smaller than $\ell_v$. The unique crossing yields a symmetric
+feasible kernel with every probability strictly between zero and one.
+The derivative in each probability of \eqref{eq:variational} vanishes
+by \eqref{eq:soft}. Strict concavity of the entropy sum and concavity
+of $G$ give uniqueness.
+
+Use that kernel in \Def{df:vote}. In branch zero the $X_r$ are fair
+independent signs given $Z$. In branch one their conditional means
+are all at least $1/6$ since $s(z)\ge1/8$ and $w_z\le3/4$.
+Threshold their average at $1/12$. The probability of wrong branch
+is at most $\exp(-n/288)$ by \cite[Theorem~2]{Hoeffding}, even
+conditional on the sends and the branch. The binary error argument of
+\Lm{lm:lowerpair} bounds the last term of \eqref{eq:calibrate}
+exponentially. Together with \Lm{lm:splitvote} this proves the claim.
+\end{proof}

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: |-
+  Preprint. Version 1.0.0. Text: CC BY 4.0. Programs: MIT.
+title: "One bit of memory per laboratory forces a mixture of fixed causal orders: Unlimited reuse when each laboratory chooses its visit order"
+version: 1.0.0
+doi: "10.5281/zenodo.25578881"
+date-released: '2026-12-23'
+license: CC-BY-4.0
+authors:
+  - family-names: Douglas
+    given-names: Seth
+    orcid: https://orcid.org/0009-0007-4708-3252
+  - family-names: Mghirbi
+    given-names: Nidhal
+    orcid: https://orcid.org/0009-0005-6534-1118
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25578882"
+    description: Version 1.0.0
+keywords: ["causal order", "process matrices", "classical memory", "exchangeability", "quantum switch", "causal separability"]
+abstract: "Which processes allow unlimited reuse? Suppose each laboratory independently chooses its visit order in advance and can retain one classical bit between visits. On fixed finite spaces, exactly the mixtures of fixed causal orders qualify. At each length, one joint process must work for all allowed schedules and give the prescribed marginal at each use under depolarizing discard. Uses may be correlated. At every length, one bit and independent cyclic rotations impose exactly the normalization conditions of arbitrary joint operations. We give sharp worst-case distance exponents for finite reuse on suitable fixed spaces. With no memory or a common visit order, every process can be repeated. If visits can move only a bounded number of places, some processes outside the mixture set remain reusable even with unlimited quantum memory. Now consider a single exchangeable sequence with distinct parties across trials. Causal separability at arbitrarily large lengths forces almost every draw from its representing law to be causally separable. For each fixed N ≥ 2, separability through N trials need not suffice."

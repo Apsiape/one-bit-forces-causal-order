@@ -1,0 +1,274 @@
+\section{A majority vote attains both square-root scales}\label{sec:vote}
+
+The same circuit produces two different lower bounds. With perfect
+transmission it makes a marginal just outside the static hull. With
+suitably chosen noise it holds a marginal inside the hull exactly fixed
+and saves entropy cost. We first compute the cost of the fixed marginal. We then
+compute how much a vote can bias the transmission direction seen at
+one site.
+
+\subsection{The best static choice for one record}
+
+Recall $P_{a,d}$ from \Def{df:examples}. Its conditional means are
+$\E[X\mid z]=s(z)$ and $\E[Y\mid z]=s(-z)$. For $\ell$ with
+$a\le\ell\le1-d$ define
+\begin{equation}\label{eq:G}
+ G(\ell)=\ell h(a/\ell)+(1-\ell)h(d/(1-\ell)).
+\end{equation}
+This is concave as a sum of perspectives of the concave function $h$.
+Indeed, if $\ell=\sum_i q_i\ell_i$ is a convex combination, then
+$a/\ell$ is the average of $a/\ell_i$ with weights $q_i\ell_i/\ell$.
+Jensen's inequality applies to the first term and likewise to the second.
+
+\begin{lemma}[Directional witness]\label{lm:witness}
+Every static mixture of the three binary laboratories satisfies
+\begin{equation}\label{eq:witness}
+ \E[X\mid z=+]+\E[Y\mid z=-]\le1.
+\end{equation}
+The left side is a linear expectation on valid records, of a function
+with maximum absolute value two.
+\end{lemma}
+\begin{proof}
+In each fixed order all sends are independent fair signs. If $B$
+precedes $C$, then $j$ is sampled without access to $c$. Conditioning
+on the independent send $z$ still leaves $c$ fair and independent of
+$j$. Hence $\E[Y\mid z]=0$. This remains true if $A$ is last, since
+summing out all later receipts removes their kernels. With $C$ earlier
+the same argument gives $\E[X\mid z]=0$. The other summand in
+\eqref{eq:witness} is at most one. Average over the order. Since
+$\Pr(z=\pm)=1/2$, the score is
+$2(\mathbf 1_{\{z=+\}}X+\mathbf 1_{\{z=-\}}Y)$.
+\end{proof}
+
+\begin{proposition}[One-use entropy optimum]\label{pr:roofvote}
+The law $P_{a,d}$ lies in $\mix$ and
+\begin{equation}\label{eq:roofvote}
+ \en(P_{a,d})=5+G(1/2),\qquad
+ C(P_{a,d})=\tfrac12\{h(a+d)+h(a-d)\}-G(1/2).
+\end{equation}
+For $a<1/2$ it lies in $\ri\mix$. For $a=1/2$ it lies on the relative
+boundary and has full support.
+\end{proposition}
+\begin{proof}
+Mix the following two densities relative to the uniform six signs with
+equal weights,
+\[
+ 1+2s(z)X\quad\text{in order }ABC,\qquad
+ 1+2s(-z)Y\quad\text{in order }ACB.
+\]
+They are nonnegative. The first gives $A,B$ fair receipts and $C$ a
+noisy copy of $b$ controlled by $z$. The second reverses $B,C$.
+This proves feasibility.
+
+For an arbitrary decomposition into all six orders, group the labels
+by whether $B$ precedes $C$. Denote the mass of that group by $\ell$.
+It is independent of $z$. The proof of \Lm{lm:witness} forces the
+active conditional means in the two groups to be $s(z)/\ell$ and
+$s(-z)/(1-\ell)$. Relabel the record bijectively by $z,i,b,c,X,Y$.
+Given $z$ and the group, the active sign has the entropy prescribed
+by its mean and the four other signs contribute at most four bits.
+Including the bit $z$ and averaging gives the upper bound
+\[
+ 5+\tfrac12[G(\ell)+G(1-\ell)]\le 5+G(1/2)
+\]
+on the average component entropy, since combining labels within a group
+cannot decrease it. The displayed equal mixture attains the bound.
+For the unconditioned entropy, given $z$, the sign $XY$ is fair and
+$X$ conditional on $XY$ has mean $s(z)+(XY)s(-z)$. The other three
+coordinates $i,b,c$ are independent fair signs. This gives
+$H(P_{a,d})=5+[h(a+d)+h(a-d)]/2$.
+
+The maximally mixed state is a relative interior point of $\mix$. Each
+ordered set contains a neighborhood in its own affine hull, and their
+centered spans together generate the hull's direction space. Taking the
+convex hull of short segments along a spanning basis gives a relative
+neighborhood. For $a<1/2$ both contrasts can be increased by the same
+factor greater than one while keeping the displayed mixture nonnegative.
+Our law is on the segment from uniform to that enlarged law and is
+therefore interior. This works also in the quantum hull. At $a=1/2$
+the witness \eqref{eq:witness} is tight and is strict at uniform. The
+minimum density relative to uniform is $1-a-d>0$.
+\end{proof}
+
+\subsection{A choice based on all first outputs}
+
+\begin{definition}[Direction selected by the first sender]\label{df:vote}
+Give $A$ independent uniform receipts. For its send vector
+$Z=(Z_1,\dots,Z_n)$ choose a single bit $D_b$ with probability
+$p(Z)$ of one. In branch one $B$ precedes $C$, and in branch zero
+$C$ precedes $B$. We take $p$ invariant under permutations and
+$p(-Z)=1-p(Z)$. With uniform sends write
+\[
+ S_n=\sum_{r=1}^n Z_r,\qquad
+ w_z=\Pr(D_b=1\mid Z_r=z),\qquad
+ \ell=w_+=\tfrac12+\E[S_n p(Z)]/n,\quad w_-=1-\ell .
+\]
+The identity follows by exchangeability of the independent sends and
+the flip symmetry. For feasible ratios, supply the earlier downstream
+laboratory with fair inputs. Give the later laboratory independent noisy
+copies of the earlier outputs with sign means as in \Fig{fig:vote}.
+\end{definition}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\node[box] (a) at (0,0) {$A$ sends $Z$};
+\node[box] (d) at (3,0) {choose $D_b$\\using $p(Z)$};
+\node[greenbox] (b) at (5.9,1) {$B$};
+\node[greenbox] (c) at (5.9,-1) {$C$};
+\node[greenbox] (k) at (11.2,1) {$C$};
+\node[greenbox] (j) at (11.2,-1) {$B$};
+\draw[arr] (a)--(d);
+\draw[arr] (d)--node[above,sloped]{one} (b);
+\draw[arr] (d)--node[below,sloped]{zero} (c);
+\draw[arr] (b)--node[above]{$\E[X_r]=s(z)/w_z$} node[below]{copy $b_r$ to $k_r$} (k);
+\draw[arr] (c)--node[above]{$\E[Y_r]=s(-z)/(1-w_z)$} node[below]{copy $c_r$ to $j_r$} (j);
+\end{tikzpicture}
+\caption{A single direction for the entire vector. The indicated means
+are conditional on the branch and $Z$, with $z=Z_r$. The denominators
+average over the other sends, including the random tie decision.}
+\label{fig:vote}
+\end{figure}
+
+\begin{lemma}[Exact calibration]\label{lm:calibrate}
+If $a\le\ell\le1-d$, the construction in \Def{df:vote} is valid
+for all joint classical channels and has every marginal equal to
+$P_{a,d}$. Its saving, meaning $H(Q)-n\en(P_{a,d})$ for its record
+law $Q$, is
+\begin{equation}\label{eq:calibrate}
+ n[G(\ell)-G(1/2)]+\E h_2(p(Z))-H(D_b\mid Z,X^n,Y^n).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each entire laboratory operation is called once after its vector of
+inputs has been supplied. Summing the last channel first in each branch,
+then the preceding one, leaves the total probability of the two choices
+given $Z$, which is one. Finally sum over $A$. This proves normalization
+even when a channel mixes all coordinates.
+
+At a site conditional on $Z_r=z$, the two densities relative to uniform
+on the remaining five signs are $1+s(z)X_r/w_z$ and
+$1+s(-z)Y_r/(1-w_z)$. Weighting by $w_z$ and $1-w_z$ cancels the
+denominators. This proves the full marginal, beyond its two means.
+
+Given $Z,D_b$, the signs $i^n,b^n,c^n$ are independent fair vectors,
+as is the inactive product sign vector. They are independent of the
+active vector, whose bits have the specified means. The chain rule therefore gives
+$H(Z)+H(i^n,b^n,c^n,X^n,Y^n\mid Z,D_b)=n[5+G(\ell)]$.
+Add $H(D_b\mid Z)$ and remove $H(D_b\mid Z,X^n,Y^n)$ to obtain the
+record entropy. The three other vectors give no further information
+about the direction. Subtract \eqref{eq:roofvote} multiplied by $n$.
+\end{proof}
+
+\begin{lemma}[Majority bias]\label{lm:vote}
+Choose $p(Z)=1$ for $S_n>0$, zero for $S_n<0$ and $1/2$ on a tie.
+This maximizes $\ell$, with value
+\begin{equation}\label{eq:vote}
+ \ell_v=\frac12+\frac{\E|S_n|}{2n}
+ =\frac12+2^{-n}\binom{n-1}{\lfloor(n-1)/2\rfloor}
+ =\frac12+\frac{1}{\sqrt{2\pi n}}+O(n^{-3/2}).
+\end{equation}
+For $n\ge2$ and $(a,d)=(1/4,1/8)$ or $(1/2,1/8)$ the construction
+is feasible and $\Delta_n\ge n[G(\ell_v)-G(1/2)]$.
+\end{lemma}
+\begin{proof}
+Maximize $S_np(Z)$ separately at each $Z$. Symmetry gives the first
+formula. For the second, sum $(2j-n)\binom nj$ over $j>n/2$ using
+$n[\binom{n-1}{j-1}-\binom{n-1}j]$ and telescope. Stirling's formula
+for the central binomial coefficient gives the last estimate on the
+even and odd subsequences. For $n\ge2$ the bias is at most $1/4$,
+as the successive central probabilities are equal in pairs and decrease
+between pairs. Thus both ratios lie in $[0,1]$. The difference of label entropies in
+\eqref{eq:calibrate} is a nonnegative conditional mutual information.
+\end{proof}
+
+It matters that the discarded sends are fair. For example at $n=3$
+and $Z_1=+$ the vote normally selects $B$ first with probability $3/4$.
+Forcing the other two sends to minus changes that probability to zero.
+The sufficiency construction in Corollary~\ref{co:discard} tolerates
+this stronger discard test. The calibration used to save entropy need
+not tolerate it.
+
+\begin{proposition}[Perfect copies]\label{pr:perfect}
+For three binary laboratories there exist $\rho^{(n)}\in\Ext_n$ satisfying
+\[
+ \dist_1(\rho^{(n)},\mix)\ge\ell_v-\tfrac12 .
+\]
+This lower bound and the savings lower bounds persist for any fixed
+number of laboratories greater than three.
+\end{proposition}
+\begin{proof}
+Use the majority choice and make the active transmission perfect in
+either branch. The two expectations in \eqref{eq:witness} both equal
+$\ell_v$. Subtract the static bound one and divide by the norm two of
+the score. For the quantum hull, dephase before applying the witness,
+using \Lm{lm:diagonal}. This gives the claimed trace-norm bound.
+
+Append idle laboratories with independent maximally mixed records and
+no dependence on the original laboratories. The support test preserves
+validity, and tracing out these laboratories carries an ordered
+component to the induced order. This proves the distance lower bound
+by contraction. For the entropy envelope, independent completion adds
+the full entropy of the idle systems. The segment from uniform used in
+\Prop{pr:roofvote} extends in the same way, so the interior example
+remains interior. Subadditivity after deleting them
+gives the matching upper bound on the envelope. Independent completion
+of the joint construction adds that same entropy per site, retaining
+the saving.
+\end{proof}
+
+\subsection{A finite saving over every mixture of aggregate orders}
+
+The bound $\logb(3!)$ in \eqref{eq:bench} counts all orders of three
+laboratories. The two signals in \eqref{eq:P} see only the relative
+order of $B$ and $C$. Retaining just that bit sharpens the comparison.
+
+\begin{proposition}[Entropy of the aggregate order label]\label{pr:onebit}
+For every $P_{a,d}$ of \Def{df:examples} and every $n$,
+\[
+ 0\le nC-M_n^{\rm ord}\le1 .
+\]
+For $P_{1/4,1/8}$ at $n=301$, the majority extension saves strictly
+between $1.02632$ and $1.02633$ bits below $nC$. Thus it costs
+strictly less than every mixture of aggregate orders.
+\end{proposition}
+\begin{proof}
+It suffices by \Lm{lm:diagonal} to bound classical aggregate mixtures.
+Group their six possible permutations by which of $B,C$ is earlier.
+Conditional on this binary group, each site's inactive signal has mean
+zero at each $z$ by \Lm{lm:witness}. The group weight is independent
+of $z$, since every branch has independent uniform sends. Hence the
+one-site entropy calculation of \Prop{pr:roofvote} bounds the weighted
+site entropies by $5+G(1/2)$ even after grouping. Conditional
+subadditivity leaves at most one bit for the group label. The lower
+bound follows from \Lm{lm:benchmark}.
+
+At odd length the direction is determined by $Z$. Both label
+entropies in \eqref{eq:calibrate} vanish. The exact saving at $n=301$
+is therefore $301[G(v)-G(1/2)]$, where
+$v=1/2+2^{-301}\binom{300}{150}$. For an integer-arithmetic
+comparison define
+\[
+ L_k(r)=\sum_{j=1}^k\frac{r^{2j}}{2j(2j-1)},\qquad
+ U_k(r)=L_k(r)+\frac{r^{2k+2}}{(2k+2)(2k+1)(1-r^2)} .
+\]
+For $0\le r<1$ these bound $(1-h(r))\ln2$ from below and above,
+by integrating the power series for $\operatorname{arctanh}r$ and
+bounding every remaining reciprocal denominator by the first one.
+Let $L(x)$ be $xL_{16}(a/x)+(1-x)L_{16}(d/(1-x))$ and let $U(x)$
+use $U_{16}$ in the same expression. With
+\[
+ l=2\sum_{j=0}^{15}\frac{3^{-2j-1}}{2j+1},\qquad
+ u=l+\frac{2\cdot3^{-33}}{33(1-1/9)},
+\]
+the same geometric tail bound on $2\operatorname{arctanh}(1/3)$
+gives $l\le\ln2\le u$. The rational comparisons, reproduced by
+\texttt{votes.py}, are
+\[
+ \frac{102632}{100000}
+ <301\,\frac{L(1/2)-U(v)}{u}
+ \le301\,\frac{U(1/2)-L(v)}{l}
+ <\frac{102633}{100000}.
+\]
+They enclose the exact saving as claimed.
+\end{proof}

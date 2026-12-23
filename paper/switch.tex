@@ -1,0 +1,182 @@
+\section{Residual switch coherence prevents two uses}\label{sec:switch}
+
+A pure marginal leaves no freedom for correlations with another use.
+A partially dephased switch is mixed, so this observation alone says
+little. The two branches nevertheless leave perfectly distinguishable
+signatures on their support. Two opposite signatures on separate sites
+would give a forbidden coefficient.
+
+\subsection{The ports and the two branch tests}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\foreach \y/\first/\second/\branch/\bit in {1.0/A/B/u/0,-.75/B/A/v/1}{
+ \node[anchor=east] at (-.38,\y) {$\branch$};
+ \node[box] (start\bit) at (.75,\y) {$\ket{0}$};
+ \node[greenbox] (f\bit) at (3.65,\y) {$\first$};
+ \node[greenbox] (s\bit) at (6.65,\y) {$\second$};
+ \node[box] (last\bit) at (10.6,\y) {last lab\\$F,\ L=\bit$};
+ \draw[arr] (start\bit)--(f\bit);
+ \draw[arr] (f\bit)--node[above] {tested link} (s\bit);
+ \draw[arr] (s\bit)--node[above] {target} (last\bit);
+}
+\end{tikzpicture}
+\caption{The target follows one of two paths. The final laboratory
+receives the control as well as the target. In the upstream convention
+a laboratory supplies the control and can also supply the initial target.}
+\label{fig:switch}
+\end{figure}
+
+\begin{lemma}[Validity of both conventions]\label{lm:switchvalid}
+All the states in \Def{df:switch} are normalized process states.
+\end{lemma}
+\begin{proof}
+The branches are orthogonal by the control, and the coefficient constraint
+is precisely positivity of the $2$ by $2$ matrix on their span.
+The only channel at the last laboratory is the trace, which removes
+the cross terms. For a fixed initial target each remaining diagonal term
+is a sequential circuit, with a normalized Bell vector for each identity
+wire. In the internal convention their weights sum to one.
+
+For the upstream case the outgoing control is projected onto the two
+computational basis values. Its output dimension two cancels the weight
+$1/2$ when returning to $W$. An arbitrary preparation there therefore
+supplies two subnormalized target states, of traces summing to one.
+If only the control is prepared, these are probabilities times the
+fixed target state. If the target is also prepared, the extra normalized
+Bell link transmits the target with its Choi dimension factor. In either
+case each subsequent ordered circuit preserves its branch trace. Their
+sum gives \eqref{eq:valid}.
+\end{proof}
+
+\begin{lemma}[Compression of the links]\label{lm:links}
+Let $\Pi$ project onto the span of the two branch vectors, using $u,v$
+also for the modified upstream vectors. Define two Pauli tests, identity
+elsewhere, by
+\[
+ J=X_{A_O}X_{B_I},\qquad K'=X_{B_O}X_{A_I}.
+\]
+Then $\Pi J\Pi=\proj{u}$ and $\Pi K'\Pi=\proj{v}$. For distinct sites
+$r,s$ the product $J_rK'_s$ is forbidden.
+\end{lemma}
+\begin{proof}
+On the intended link the two $X$ operators stabilize the normalized
+Bell vector. On the other path the operators are on separate factors
+with zero single-$X$ expectation. This uses either the specified initial
+$\ket{0}$ or the maximally mixed half of its replacement Bell pair.
+The orthogonal final controls kill the off-diagonal matrix elements.
+The product has inputs and outputs at both $A$ and $B$, with no other
+active laboratory. Apply \Lm{lm:support}.
+\end{proof}
+
+\subsection{Only constant branch strings survive}
+
+\begin{theorem}[Support of an extension]\label{th:strings}
+With joint control in either convention, every extension of length
+$n\ge2$ is supported on
+\[
+ \operatorname{span}\{u^{\otimes n},v^{\otimes n}\}.
+\]
+In particular, for an internal control extension is possible at such
+a length precisely at $\gamma=0$, with
+$M_n=(n-1)h_2(p)$.
+\end{theorem}
+\begin{proof}
+The support argument in \Lm{lm:cost} puts the extension on
+$\operatorname{ran}(\Pi^{\otimes n})$. By \Lm{lm:links},
+\[
+ 0=\tr(\Om J_rK'_s)=
+ \tr\bigl[\Om(\proj{u}_r\otimes\proj{v}_s\otimes\id_{\rm rest})\bigr]
+ \qquad (r\ne s).
+\]
+The last expression is the weight of all strings with $u$ at $r$ and
+$v$ at $s$. These are nonnegative diagonal entries. Taking all ordered
+pairs eliminates every nonconstant string. Positivity also removes
+every matrix element touching such a string, proving the support claim.
+
+The cross term between the two constant strings has zero reduction
+to one site for $n\ge2$, because $\langle u\mid v\rangle=0$.
+Thus every one-site coherence vanishes. At internal $\gamma=0$ the
+mixture of the two constant strings with weights $p,1-p$ is valid by
+\eqref{eq:static}. Every possible extension has those diagonal weights.
+Dephasing on their span can only increase entropy, so the maximum is
+$h_2(p)$. The marginal has the same entropy. Substituting in
+\eqref{eq:cost} proves the claim including $p=0,1$.
+\end{proof}
+
+\begin{proposition}[An upstream control changes the dephased case]\label{pr:upstream}
+In the upstream convention of \Def{df:switch} there is no two-use
+extension for any $\gamma$. In particular the completely dephased
+process lies outside $\mix$.
+\end{proposition}
+\begin{proof}
+On the two constant strings the observable
+$Z_{P_C,1}Z_{P_C,2}$ has eigenvalue one. Its expectation must therefore
+be one on every state on that span. But it is an output-only term at
+the upstream laboratory and must have expectation zero. This contradicts
+\Th{th:strings}. Membership in $\mix$ would supply an extension by
+\eqref{eq:static}.
+\end{proof}
+
+At complete dephasing the upstream circuit reads the prepared control
+in a fixed basis and routes the target accordingly. This is classical
+control of the order and is extensibly causally separable
+\cite[Sec.~III.G]{OG}. It witnesses strict inclusion of the static
+hull in that class, since each static mixture itself has a classically
+controlled implementation by the comb realization theorem
+\cite[Theorem~3]{CDP}. With synchronized access the product is valid
+in both conventions by \Prop{pr:sync}. The obstruction in \Th{th:D}
+therefore concerns access to matched ports across uses.
+
+When the past laboratory supplies both target and control, complete
+dephasing gives the classical switch of Wechs, Dourdent, Abbott and
+Branciard \cite[Sec.~IV\,C, Eq.~(33)]{WDAB}. We treat their external
+past and future as parties and normalize the operator. They already
+distinguish this switch from a probabilistic mixture of fixed-order
+circuits. \Prop{pr:upstream} rules out any two-use extension under
+joint control, even with arbitrary correlations between uses.
+
+\begin{corollary}[Discarding the final target]\label{co:target}
+In the internal convention, tracing out $F$ while retaining $L$ leaves
+the two-use obstruction for $\gamma\ne0$ and the cost
+$(n-1)h_2(p)$ for $\gamma=0$ unchanged.
+\end{corollary}
+\begin{proof}
+After tracing $F$, the forward branch has a free qubit on $B_O$,
+and the reverse branch one on $A_O$. In normalized notation the two
+pure branch vectors before tracing $F$ are each a sum of two orthogonal
+vectors tagged by the basis of $F$, with amplitudes $1/\sqrt2$.
+Thus $\Tr_F\ket{u}\bra{v}$ is half an isometry between the two
+orthogonal branch subspaces and is nonzero. The link tests compress
+to the respective subspace projections. On the wrong subspace the
+initial $\ket{0}$ has zero $X$ expectation, also between different
+free-output vectors. The proof of \Th{th:strings} now forces constant
+branch subspaces, whose cross terms vanish under reduction. This excludes
+nonzero coherence. At zero coherence the marginal entropy is
+$h_2(p)+1$, and dephasing the aggregate branch gives an upper bound
+$h_2(p)+n$ since each branch has dimension $2^n$. Conditional products
+attain it.
+\end{proof}
+
+\begin{proposition}[An inversion suffices]\label{pr:invertswitch}
+Suppose one allowed tuple has labels $r,s$ with $B$ visiting $r$
+before $s$ and $A$ visiting $s$ before $r$. A bit at each of these
+laboratories excludes an internal switch with $\gamma\ne0$ and an
+upstream switch with any $\gamma$. The internal conclusion still
+holds upon discarding $F$ and keeping $L$.
+\end{proposition}
+\begin{proof}
+The other laboratories can depolarize for the first test. By \Th{th:row},
+the expectation of $J_rK'_s$ vanishes, since its last active visits
+at $A$ and $B$ are precisely their output factors. The compression
+in \Lm{lm:links} removes the pair $uv$. The two marginals assign
+the same weight to $u$, so the probabilities of $uv$ and $vu$ are
+equal. Positivity now confines the pair to the equal branches.
+Reducing to one label removes the coherence. With an upstream
+control the remaining equal branches instead force the forbidden
+expectation of $Z_{P_C,r}Z_{P_C,s}$ to be one. This term has only
+outputs, so either visit order at the upstream laboratory tests it.
+The subspace argument of Corollary~\ref{co:target} applies unchanged
+after tracing out $F$ in the internal case.
+\end{proof}

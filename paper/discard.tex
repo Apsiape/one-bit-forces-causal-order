@@ -1,0 +1,153 @@
+\section{Arbitrary channels on discarded uses change the saving}\label{sec:discard}
+
+The static criterion survived a change of discard in
+Corollary~\ref{co:discard}. The finite cost is more sensitive. In this
+section we keep joint control but strengthen the marginal requirement.
+We compute the resulting saving for both laws of Appendix~\ref{sec:opt}. In particular,
+the growing saving is lost even though the limiting rate is unchanged.
+
+\begin{assumption}[Arbitrary discard]\label{as:strong}
+Keep the grouped validity test of \As{as:joint}. For each retained site,
+inserting any product over laboratories of channels on the remaining
+$n-1$ sites must return the prescribed process at the retained site.
+At each laboratory the discard channel acts only on the unused sites
+and may act jointly on all of them.
+\end{assumption}
+
+Let $M_n^{\rm all}$ denote the minimum cost subject to this requirement,
+and put $\Delta_n^{\rm all}=nC-M_n^{\rm all}$. Since the construction
+\eqref{eq:static} satisfies it, $\rho\in\mix$ gives
+$0\le\Delta_n^{\rm all}\le\Delta_n$. This proves equality of the rates
+under the two conventions by \Th{th:rate}. For diagonal marginals the
+classical and quantum optima still coincide. Indeed dephasing the joint
+state moves dephasing to the discarded channels and the retained ports,
+so all the required reductions are preserved.
+
+\begin{theorem}[Saving under arbitrary discard]\label{th:strong}
+Under Assumptions~\ref{as:finite} and \ref{as:strong} the two laws of
+Appendix~\ref{sec:opt} satisfy
+\begin{align}
+ \Delta_n^{\rm all}(P_{1/4,1/8})&=
+ 1+\frac{5\ln 2}{32}\bigl(\logb(5/4)\bigr)^2+O(n^{-1}),\label{eq:strong}\\
+ \Delta_n^{\rm all}(P_{1/2,1/8})&=1+O(e^{-cn})
+ \quad\text{for some }c>0.\nonumber
+\end{align}
+Thus for the interior law a constant advantage over the best mixture
+of aggregate orders remains.
+\end{theorem}
+
+\subsection{The calibration is now pointwise}
+
+For $z^n$ a complete string of first sends let $u=S_n/n$ and set
+\begin{equation}\label{eq:psi}
+ \Psi_u(x)=\tfrac{1+u}2G(x)+\tfrac{1-u}2G(1-x),
+ \qquad a\le x\le1-a.
+\end{equation}
+The weights are the two sign frequencies. Let
+\[
+ B(u)=\max_{a\le x\le1-a}\Psi_u(x)-G(1/2).
+\]
+
+\begin{lemma}[Reduction with arbitrary discard]\label{lm:pointwise}
+For the two parameter pairs in \Th{th:strong} there is $c>0$ with
+\begin{align}
+ \Delta_n^{\rm all}
+ &\le 1+n\,\E B(S_n/n)+n\,2^{1-n},\label{eq:strongup}\\
+ \Delta_n^{\rm all}
+ &\ge \E h_2(x_Z)+n\,\E B(S_n/n)-O(e^{-cn}),\label{eq:stronglow}
+\end{align}
+where $x_Z$ is any maximizing choice in \eqref{eq:psi} for the observed
+first sends. The expectation uses independent fair sends.
+\end{lemma}
+\begin{proof}
+Fix the sends of $A$ at all discarded sites to arbitrary constants,
+and use uniform sends at the other discarded ports. Since all outputs
+under the uniform experiment are jointly uniform, this replacement is
+exactly conditioning on those specified sends. The retained law must
+be $P_{a,d}$. Consequently for every full string and every coordinate,
+\begin{equation}\label{eq:point}
+ \E[X_r\mid Z]=s(Z_r),\qquad \E[Y_r\mid Z]=s(-Z_r).
+\end{equation}
+Split the distribution as in \Lm{lm:additive}. If both signs occur
+in $Z$, the branch probability $x$ must be in $[a,1-a]$, because
+\eqref{eq:point} requires both branches to supply a mean of magnitude
+$a$ somewhere. The active means at coordinate $r$ are now
+$s(Z_r)/x$ and $s(-Z_r)/(1-x)$. Conditional subadditivity as in
+\Lm{lm:splitvote} bounds the active entropy by $n\Psi_u(x)$, and
+the label contributes at most one bit. A constant string has probability
+$2^{1-n}$ in total and its active vector contributes at most $n$ bits.
+This proves \eqref{eq:strongup}.
+
+Conversely, choose the direction with probability $x_Z$ and use
+the two pointwise means just displayed, also on constant strings.
+They are feasible throughout the common interval. Conditional on $Z$
+and the direction, the downstream connections are products of one-site
+noisy channels. To check arbitrary discard, first sum the channel at the
+last downstream laboratory on its discarded ports. The discarded
+kernel there sums to one for each fixed vector of earlier outputs.
+Then sum the earlier downstream discard with its independent fair
+receipts. Neither operation changes the retained kernel in that branch.
+Given all first sends, averaging the two retained kernels cancels $x_Z$
+and $1-x_Z$, leaving exactly the prescribed kernel independent of the
+other first sends. The discarded first laboratory now contributes one,
+even for an arbitrary vector channel, since its receipts are independently
+fair. This proves the required reduction for every retained site.
+
+By the chain rule as in \Lm{lm:calibrate}, the achieved saving is
+\[
+ \E h_2(x_Z)+n\E B(S_n/n)-H(D_b\mid Z,X^n,Y^n).
+\] In the active branch
+each $X_r$ has mean at least $d$ and in the inactive branch all are
+fair. Conditional independence and threshold $d/2$ bound the error by
+$\exp(-nd^2/8)$ by \cite[Theorem~2]{Hoeffding}. As in
+\Prop{pr:soft}, the undecoded entropy is exponentially small.
+\end{proof}
+
+\subsection{A quadratic gain replaces the linear gain}
+
+\begin{lemma}[Expansion about a balanced string]\label{lm:quadratic}
+At $a=1/4,d=1/8$, let $g_1=G'(1/2)$ and $g_2=G''(1/2)<0$.
+The maximizing choice $x(u)$ near $u=0$ is unique and satisfies
+\[
+ x(u)=\tfrac12-\frac{g_1}{g_2}u+O(u^3),\qquad
+ B(u)=-\frac{g_1^2}{2g_2}u^2+O(u^4)\quad(u\to0).
+\]
+\end{lemma}
+\begin{proof}
+The perspectives in $G$ have strictly negative second derivative in
+the interior of their domain for positive contrasts, by
+\eqref{eq:deriv}. At $u=0$ the maximum is at $1/2$ by symmetry.
+Apply the implicit function theorem to $\partial_x\Psi_u(x)=0$.
+The derivative in $x$ of this equation is $g_2$ at the center and
+its derivative in $u$ is $g_1$. The maximizer is smooth near zero.
+Uniqueness and reflection give $x(-u)=1-x(u)$ and $B(-u)=B(u)$.
+Substitution of the first expansion into the Taylor expansion of
+$\Psi_u$ gives the second.
+\end{proof}
+
+\begin{proof}[Proof of \Th{th:strong}]
+For $u=S_n/n$ one has $\E u^2=1/n$ and
+$\E u^4=(3n^2-2n)/n^4$ by independence and pairing. The complement
+of any fixed neighborhood of zero has exponentially small probability
+by the fair sign bound. All the functions in \eqref{eq:strongup} and
+\eqref{eq:stronglow} are bounded on their domains. Hence
+\[
+ n\E B(u)=-g_1^2/(2g_2)+O(1/n),\qquad
+ \E h_2(x_Z)=1-O(1/n),
+\]
+the second by the quadratic entropy loss at $1/2$. Insert
+$g_1=\tfrac12\logb(5/4)$ and $g_2=-4/(5\ln 2)$.
+At $a=1/2$ the common interval is the singleton $1/2$, so $B=0$
+and $h_2(x_Z)=1$. The two bounds give the stated conclusions.
+
+Finally, \Prop{pr:onebit} bounds the saving of any mixture of
+aggregate orders by one bit, strictly below the limit in
+\eqref{eq:strong}.
+\end{proof}
+
+With depolarizing discard the first laboratory can assign almost every
+string to one direction and correct the one-site means by averaging
+over its other sends. Under \As{as:strong} it must supply both signals
+on every string containing both signs. The best direction probability
+then changes by order $|S_n|/n$ near balance, and the entropy gain is
+quadratic in that fluctuation.

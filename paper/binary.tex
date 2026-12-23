@@ -1,0 +1,240 @@
+\section{Two laboratories have bounded interior saving}\label{sec:binary}
+
+The general proof charges a logarithmic cost for reporting counts.
+With two laboratories, three outcomes suffice. We will detect a forward
+signal, a reverse signal or neither. The key point is that an undetected
+signal has a strict entropy penalty at the optimum. This pays for the
+third outcome. We give the sharper estimate because it explains how
+the strict advantage in \Th{th:min} can disappear with length.
+
+In this section $m=2$, $\rho\in\ri\mix$ and $\rho\notin\ord$.
+These restrictions concern the original spaces, held fixed throughout
+the section. For $\rho\in\ord$ the conclusion about bounded saving is
+already in Corollary~\ref{co:adv}.
+
+\begin{definition}[Binary optimization]\label{df:F}
+For $\sigma\in\mix$, let
+\begin{equation}\label{eq:Fn}
+ F_n(\sigma)=
+ \max_{\lambda R_++(1-\lambda)R_-=\sigma}
+ \left\{\lambda S(R_+)+(1-\lambda)S(R_-)+\frac{h_2(\lambda)}n\right\},
+\end{equation}
+where $0\le\lambda\le1$ and $R_\pm\in\mix_\pm$ have the indicated orders.
+Write $J_n$ and $J_n^{\rm ord}$ for the unrestricted and ordered
+maximum aggregate entropies at $\rho$.
+\end{definition}
+
+\begin{theorem}[Two-laboratory entropy]\label{th:binary}
+Under Assumptions~\ref{as:finite} and \ref{as:joint}, for the two-laboratory
+interior marginal specified above there exists $c>0$ such that
+\begin{equation}\label{eq:binary}
+ nF_n(\rho)-O_\rho(e^{-cn})\le J_n^{\rm ord}\le J_n
+ \le nF_n(\rho)+O_\rho(e^{-cn}).
+\end{equation}
+The optimal forward weight $\lambda_*$ for $\en(\rho)$ is unique and
+$\Delta_n(\rho)\to h_2(\lambda_*)$. In particular the unrestricted
+cost advantage over aggregate mixtures is exponentially small.
+\end{theorem}
+
+\subsection{The two competing ordered states}
+
+\begin{lemma}[Label recovery]\label{lm:lowerpair}
+For some $c>0$, $nF_n(\rho)-O_\rho(e^{-cn})\le J_n^{\rm ord}\le nF_n(\rho)$.
+\end{lemma}
+\begin{proof}
+An ordered aggregate with forward weight $\lambda$ gives, at each
+site, a decomposition with that weight. Conditional subadditivity as
+in \Lm{lm:benchmark}, retaining $h_2(\lambda)$, proves the upper bound.
+
+Since $\rho$ is in neither order, it has a nonzero coefficient in
+each direction. Choose one forward observable with expectation
+$\alpha>0$, changing its sign if necessary. In any decomposition the
+reverse component has expectation zero and the forward component has
+expectation $\alpha/\lambda\ge\alpha$. Use the decomposition maximizing
+\eqref{eq:Fn} in the product mixture \eqref{eq:static}. Measuring the
+chosen observable by its sign effects at each site and comparing the
+mean to $\alpha/2$ distinguishes the two branches with probability of
+error at most $\exp(-n\alpha^2/8)$ by the bounded-variable Hoeffding
+bound \cite[Theorem~2]{Hoeffding}.
+
+The conditional entropy of the binary label given the measured results
+is at most the entropy of the error bit, since that bit and the estimate
+determine the label. This is $O_\rho(e^{-cn})$ for some $c>0$ as
+$n\to\infty$. Data processing bounds the Holevo information from below
+by the recovered information. Adding the average entropy of the two
+products proves the lower bound.
+\end{proof}
+
+\begin{lemma}[Supporting observables]\label{lm:slopepair}
+There are supporting majorants $\tr(L_n\,\cdot)$ of $F_n$ at $\rho$
+with uniformly bounded operator norm. Let $R_{n,j}$ and $c_{n,j},b_{n,j}$
+for $j\in\{+,-\}$ be the maximizers, constants and scores of
+\Lm{lm:score} using $L_n$. Then
+\begin{equation}\label{eq:weights}
+ \sum_{j=+,-}2^{nc_{n,j}}=1,\qquad
+ \rho=\sum_{j=+,-}2^{nc_{n,j}}R_{n,j}.
+\end{equation}
+All $b_{n,j}$ are bounded uniformly in $n$. There are $g>0$ and
+$\delta>0$ independent of $n$ such that
+\begin{equation}\label{eq:gap}
+ S(T)-\tr(L_nT)\le-g
+ \quad\text{if}\quad \dist_1(T,\mix_+\cap\mix_-)\le\delta .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Grouping decompositions and using concavity of binary entropy shows
+$F_n$ is concave. Its range lies in $[0,\logb D+1]$. Choose a fixed
+relative ball about $\rho$ in $\mix$. Compare an affine supporting
+majorant at the two ends of every diameter with the lower bound zero,
+using its bounded value at the center. This bounds every slope on the
+affine hull. Extend with zero orthogonal slope and absorb the intercept
+into the identity. Finite dimension gives the claimed norm bound.
+
+Since $F_n\ge\en$, \Lm{lm:score} applies. The maximum of $F_n(T)-
+\tr(L_n T)$ over all $T\in\mix$ is zero and is attained at $\rho$.
+First optimize each ordered state at fixed weights, then optimize the
+weights. The result is
+$n^{-1}\logb\sum_j2^{nc_{n,j}}$, since for $q_j\propto2^{nc_{n,j}}$
+the objective at weights $p$ is this value minus $D_{\rm rel}(p\Vert q)/n$. Equality at
+$\rho$ and uniqueness of the maximizers prove \eqref{eq:weights}.
+
+Any subsequence of the $L_n$ has a convergent further subsequence.
+The ordered maximizers converge along it to the unique maximizers for
+the limit, by compactness and continuity. The full-rank argument in
+\Lm{lm:score} applies at the limit, so their smallest eigenvalues are
+bounded away from zero. This bounds their logarithms and all scores.
+
+Let $T$ belong to the intersection. In the score identity the excluded
+coefficients vanish. The forward state has expectation at least
+$\alpha$ for the observable of \Lm{lm:lowerpair}, whereas $T$ has
+expectation zero. Thus their trace-norm distance is at least $\alpha$.
+The relative entropy $D_{\rm rel}(T\Vert R_{n,+})$ is bounded below
+by a positive constant, by compactness, uniform full rank and strict
+positivity away from equality. As $c_{n,+}\le0$, there is a strict
+gap on the intersection. Uniform continuity of entropy and boundedness
+of the $L_n$ extend half that gap to a fixed neighborhood.
+\end{proof}
+
+\subsection{Three measurement outcomes suffice}
+
+Use a symmetric extension and the two blocks of \Sec{sec:sample}.
+On the measured block allocate groups as there, keeping only the
+groups belonging to directed terms. A directed term has one output
+and an input at the other laboratory. For a small fixed $\theta>0$,
+let $D_+$ mean that some forward group has absolute mean exceeding
+$\theta$. Define $D_-$ in the reverse direction. Use the labels
+\[
+ +:\ D_+,\qquad -:\ D_-\setminus D_+,\qquad
+ 0:\ (D_+\cup D_-)^c.
+\]
+Let $p_j,T_j$ be their probabilities and conditional one-site states
+on the untouched side. The statements below hold in either split
+direction. All exponential bounds are uniform in the symmetric extension
+as $n\to\infty$ for fixed spaces and threshold.
+
+\begin{lemma}[What detection rules out]\label{lm:detect}
+There is $c>0$ such that
+\begin{enumerate}[label=(\roman*)]
+\item For every basis term $B_j$ containing the output of laboratory $B$,
+the forward label satisfies $p_+|\tr(T_+B_j)|=O(e^{-cn})$. The analogous
+reverse bound holds for all terms containing $A$'s output.
+\item For every basis term $B_j$ containing any output,
+\[
+ p_0\bigl(|\tr(T_0B_j)|-2\theta\bigr)_+=O(e^{-cn}),
+ \qquad (x)_+=\max\{x,0\}.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (i), expand the indicator of $D_+$ on its sign cube. Its constant
+term is the probability of detection on fair independent signs, which
+is exponentially small by a union bound. Every other monomial supplies
+an $A$ output. Together with a $B$ output on the untouched site it is
+forbidden. Thus only the constant can contribute. The corresponding
+argument for $D_-$ incurs at most $\Pr(D_+\cap D_-)$ when removing
+$D_+$. This probability is exponentially small by \eqref{eq:tail}
+summed over opposing pairs.
+
+For (ii), imagine measuring the same basis term on the untouched sites
+and let $Z'$ be their mean. Its conditional expectation at label zero
+is $\tr(T_0B_j)$. Conditional Jensen reduces the assertion to bounding
+$\Pr(0,\ |Z'|>2\theta)$. For a directed term, zero implies that its
+group mean has magnitude at most $\theta$. Ignore all other measurements.
+The sign array on that group and the untouched sites is exchangeable.
+Conditional on its total count, the two parts form a uniform partition.
+A difference of means greater than $\theta$ forces at least one part
+to differ from the pooled mean by more than $\theta/2$. The
+without-replacement Hoeffding bound \cite[Sec.~6]{Hoeffding} gives
+exponential decay since both sizes grow linearly with $n$.
+
+Every remaining term with an output is forbidden individually. Measuring
+it on the untouched block gives independent fair signs unconditionally,
+since every nonempty product of those signs has zero expectation.
+The ordinary fair tail bound suffices in this case.
+\end{proof}
+
+\begin{lemma}[Entropy bound with three labels]\label{lm:third}
+One can fix $\theta>0$ small enough that for some $c>0$,
+\begin{equation}\label{eq:third}
+ \sum_{j=+,-,0}p_j S(T_j)+\frac{H(p)}{n}
+ \le F_n(\rho)+O_\rho(e^{-cn}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Suppress $n$ in $L_n,c_{n,j},b_{n,j}$. The intersection in
+\eqref{eq:gap} consists of states with all output terms zero.
+By \Lm{lm:repair}, if the largest output coefficient of $T_0$ has
+magnitude at most $3\theta$, its distance to the intersection is at
+most $3R_0\theta$. Choose this less than $\delta$. Otherwise (ii) of
+\Lm{lm:detect} bounds $p_0$ by an exponentially small quantity, since
+there are finitely many coefficients. The bounded objective therefore
+gives in either case
+\[
+ p_0(S(T_0)-\tr(LT_0))\le-gp_0+O(e^{-cn}).
+\]
+
+For the forward label, use the exact score identity in \Lm{lm:score}
+and drop the divergence. Every excluded term either contains a $B$
+output or is confined to $A$ with an $A$ output. The former terms
+cost exponentially little after weighting by $p_+$, by (i). For each
+of the latter terms $B'$ the unconditional expectation vanishes.
+Hence
+\[
+ p_+\tr(T_+B')=-p_-\tr(T_-B')-p_0\tr(T_0B').
+\]
+Its absolute value is at most $2\theta p_0+O(e^{-cn})$ by (i) and
+(ii). Interchanging laboratories does the same for the reverse score.
+The coefficient sums of both scores are bounded independently of
+$\theta$ and $n$ by \Lm{lm:slopepair}. Decrease $\theta$ so the combined
+linear error is at most $gp_0/2$. This leaves
+\[
+ \sum_jp_j(S(T_j)-\tr(LT_j))
+ \le p_+c_++p_-c_- -gp_0/2+O(e^{-cn}).
+\]
+Add $H(p)/n$ and maximize over the three probabilities. By
+\eqref{eq:weights} the resulting main term is
+$n^{-1}\logb(1+2^{-ng/2})$. Since $\sum_j p_jT_j=\rho$, this proves
+\eqref{eq:third}, possibly decreasing $c$.
+\end{proof}
+
+\begin{proof}[Proof of \Th{th:binary}]
+Use the two three-valued labels in \Lm{lm:splitent}. If the block sizes
+are $a,b$, the smaller label entropy is at most
+$(aH(Y)+bH(X))/n$, with $Y$ measured on the block of size $b$.
+Apply \eqref{eq:third} to each direction and sum with weights $a,b$.
+Absorbing $n$ into a smaller exponential rate gives the upper estimate.
+\Lm{lm:lowerpair} supplies the lower one.
+
+Finally take a supporting majorant for $\en$ at $\rho$. Equality of
+its average with the ordered optimum forces each positive-weight
+component to be its order's unique maximizer in \Lm{lm:score}.
+Both weights are positive and the two states are distinct, forcing
+a unique weight $\lambda_*$. Every limiting decomposition maximizing
+\eqref{eq:Fn} as $n\to\infty$ maximizes $\en$, since the bonus is at
+most $1/n$. Thus its forward weights $\lambda_n$ converge to
+$\lambda_*$. Testing the two optima against each other gives
+\[
+ h_2(\lambda_*)\le n(F_n(\rho)-\en(\rho))\le h_2(\lambda_n).
+\]
+Use \eqref{eq:binary} and $\Delta_n=J_n-n\en(\rho)$.
+\end{proof}

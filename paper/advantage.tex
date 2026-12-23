@@ -1,0 +1,168 @@
+\section{A nonseparable joint process costs less at two uses}\label{sec:quantum}
+
+We study the positive half $0\le t\le1/\sqrt2$ of the Pauli line in \Def{df:pauli}.
+The one-use state at $t=3/8$ has a static decomposition. The issue
+is whether the entropy-maximizing extension can also have one.
+We reduce both feasible sets to intervals on the same line, so a
+single derivative decides the comparison.
+
+\subsection{Two optimizations reduce to one variable}
+
+\begin{lemma}[One-site hull]\label{lm:paulihull}
+The state $\rho_t$ is valid throughout $0\le t\le1/\sqrt2$.
+It belongs to $\mix$ exactly when $t\le1/2$. For $0\le t<1/2$ it lies in $\ri\mix$.
+\end{lemma}
+\begin{proof}
+Anticommutation gives $(U+V)^2=2\id$. Both terms pass the support
+test, proving validity on the given range. On either order one of
+$U,V$ has expectation zero and the other has expectation at most one.
+Thus $2t\le1$ is necessary. For those $t$ take equal weights on
+$(\id+2tU)/16$ and $(\id+2tV)/16$. The segment argument from
+\Prop{pr:roofvote} gives the relative interior assertion.
+\end{proof}
+
+\begin{lemma}[Symmetry reduction]\label{lm:twirl}
+For either entropy maximization at two uses it suffices to consider
+\begin{equation}\label{eq:twirl}
+ \Om_t(x)=\frac{\id+t(U_1+V_1+U_2+V_2)+x(U_1U_2+V_1V_2)}{256}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Independently at each site average conjugations by the Pauli strings
+commuting with both $U$ and $V$. Each conjugation is local on the
+ports, preserves the marginal, and preserves both order constraints
+and grouped validity. Entropy cannot decrease. To see what survives,
+represent Pauli strings modulo phases by binary pairs of length four,
+with commutation given by the nondegenerate symplectic form
+$(a,b)\cdot_s(a',b')=a\cdot b'+b\cdot a'$ over $\mathbb F_2$.
+Averaging keeps precisely the strings in the double orthogonal
+complement of the span of the two vectors. These are $I,U,V,iUV$
+up to signs. The last string has both outputs. Any term containing
+it is forbidden. So is a product of $U$ at one site and $V$ at the
+other. Only $U_1U_2,V_1V_2$ have free coefficients.
+
+The Hermitian unitary $(U+V)/\sqrt2$ interchanges $U,V$ by
+conjugation. Apply it at both sites and average with the original
+reduced state. On this reduced span it preserves validity. For the
+restricted optimization, the first average can be applied to each
+ordered component. A forward component then contains only $U$ terms,
+a reverse one only $V$ terms. Simultaneous interchange swaps these
+components' orders, so the second average also preserves the restricted
+set. This proves the reduction without assuming that the interchange
+preserves general process matrices.
+\end{proof}
+
+\begin{lemma}[The two intervals]\label{lm:spectrum}
+The state in \eqref{eq:twirl} is feasible precisely on the interval
+\begin{equation}\label{eq:interval}
+ 4t^2-\tfrac12\le x\le\tfrac12.
+\end{equation}
+Its numerator has eigenvalues
+\begin{equation}\label{eq:roots}
+ r_\pm=1+x\pm\sqrt{8t^2+x^2},\qquad 1,\qquad 1-2x,
+\end{equation}
+each counted 64 times. Feasibility as a mixture of aggregate orders
+requires and suffices that $2t-1/2\le x\le1/2$.
+\end{lemma}
+\begin{proof}
+The positive and negative eigenspaces of $U$ are exchanged by $V$.
+Choose paired bases in them so that $U,V$ act as $Z,X$ on one qubit
+tensored with an eight-dimensional identity. Rotate the sum to
+$\sqrt2 Z$. The quadratic term is unchanged in form because it is
+the sum $Z\otimes Z+X\otimes X$ in that plane. On the even and odd
+parity subspaces the numerator is respectively
+\[
+ \begin{pmatrix}1+x+2\sqrt2t&x\\x&1+x-2\sqrt2t\end{pmatrix},
+ \qquad
+ \begin{pmatrix}1-x&x\\x&1-x\end{pmatrix}.
+\]
+This proves \eqref{eq:roots}. Positivity requires $1-2x\ge0$ and
+$1+x\ge\sqrt{8t^2+x^2}$, giving \eqref{eq:interval}. All remaining
+terms are allowed and the marginal is correct.
+
+For a mixture, let the total forward mass be $q$. Only the forward
+part supplies the two $U$ means and the $U_1U_2$ coefficient, since
+the reverse part has no $A$ output. Test its subnormalized state with
+the joint projector $(\id-U_1)(\id-U_2)/4$. Positivity gives
+$q-2t+x\ge0$. The reverse part likewise gives $1-q-2t+x\ge0$.
+Hence $x\ge2t-1/2$. Conversely take equal weights, with the forward
+numerator $\id+2t(U_1+U_2)+2xU_1U_2$ and the reverse numerator
+defined by $V$. Their simultaneous sign eigenvalues are
+$1+4t+2x,1-4t+2x,1-2x,1-2x$, all nonnegative on the stated
+interval. Their average is \eqref{eq:twirl}.
+\end{proof}
+
+\begin{corollary}[Two sites decide this line]\label{co:ocb}
+For $t\ge0$ a state on \eqref{eq:ocb} admits two uses precisely when it admits
+arbitrarily many.
+\end{corollary}
+\begin{proof}
+The interval \eqref{eq:interval} is nonempty exactly when $t\le1/2$.
+Apply \Lm{lm:twirl}, \Lm{lm:paulihull} and \Prop{pr:infinite}.
+\end{proof}
+
+\subsection{The minimum lies outside the restricted interval}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=22cm]
+\draw[ink!55] (.035,0)--(.53,0);
+\draw[ink,very thick] (.0625,.8)--(.5,.8);
+\draw[teal,very thick] (.25,-.8)--(.5,-.8);
+\foreach \x/\val in {.0625/{1/16},.25/{1/4},.5/{1/2}}{
+ \draw[ink] (\x,.1)--(\x,-.1) node[below] {$\val$};
+}
+\foreach \x in {.0625,.5}{\fill[ink] (\x,.8) circle (2.2pt);}
+\foreach \x in {.25,.5}{\fill[teal] (\x,-.8) circle (2.2pt);}
+\draw[rust,dashed] (.182532,0)--(.182532,.8);
+\fill[rust] (.182532,.8) circle (2.7pt) node[above=3pt] {$x_*$};
+\node at (.391,1.16) {all valid extensions};
+\node[teal] at (.375,-1.15) {mixtures of aggregate orders};
+\node[right] at (.53,0) {$x$};
+\end{tikzpicture}
+\caption{Feasible coefficients after symmetry reduction at $t=3/8$.
+The minimum of the cost on the upper interval lies to the left of the
+lower interval.}\label{fig:interval}
+\end{figure}
+
+\begin{theorem}[The two minima]\label{th:min}
+Let $t=3/8$, $r=\sqrt{8t^2+x^2}$ and
+\[
+ f(x)=\tfrac14\left[r_+\logb r_++r_-\logb r_-+
+                  (1-2x)\logb(1-2x)\right].
+\]
+There is a unique root $x_*$ in $(1/16,1/4)$ of
+\begin{equation}\label{eq:fprime}
+ 4f'(x)=\logb\frac{(1+x)^2-r^2}{(1-2x)^2}
+        +\frac{x}{r}\logb\frac{1+x+r}{1+x-r}=0.
+\end{equation}
+With $b=2[1-h(\sqrt2t)]$, the two costs are
+\[
+ M_2=f(x_*)-b < f(1/4)-b=M_2^{\rm ord}.
+\]
+\end{theorem}
+\begin{proof}
+By the spectrum the joint entropy is $8-f(x)$. The one-site entropy
+is $3+h(\sqrt2t)$ from the two equal multiplicities of $U+V$. This
+gives the displayed costs as functions of the minimizing argument.
+Strict entropy concavity on the nonconstant affine line makes $f$
+strictly convex. Differentiation yields \eqref{eq:fprime}. As $x$
+decreases to $1/16$ from above, $r_-$ decreases to zero and its
+derivative $1-x/r$ stays positive, so $f'$ tends to negative infinity.
+At $x=1/4$ the first ratio in \eqref{eq:fprime} equals $3/2$ and the
+second term is positive. The unique stationary point is therefore
+strictly to the left of the restricted interval. The restricted
+minimum is its left endpoint.
+\end{proof}
+
+Solving the scalar equation gives $x_*\simeq0.1825323451$. The two
+costs rounded to ten decimal places are $0.0465660156$ and
+$0.0591769218$ bits. Even $x=1/5$ costs only about $0.0474396971$
+bits. Appendix~\ref{app:checks} separates exact spectral checks from
+evaluation of logarithms.
+
+The cheaper joint process is causally nonseparable as a process on two
+grouped laboratories, where the two orders exhaust causal separability.
+The comparison includes all ordered branches with quantum memory.
+It is a statement about positive normalized process matrices and their
+entropies. It does not provide a circuit realizing the optimizer.

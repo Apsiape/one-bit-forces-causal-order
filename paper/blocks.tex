@@ -1,0 +1,104 @@
+\section{A finite de Finetti bound for symmetrized extensions}\label{sec:blocks}
+
+The single-site proof yields a stronger conclusion when a small block
+is retained. There is a potential loss of dimension here. Reconstructing
+the whole block from a basis of its observables would introduce a number
+of settings exponential in its length. Instead we separate one site from
+the remaining sites at a time. The operator tested on the remaining sites
+will be arbitrary.
+
+For an extension $\Om$ let $\overline\Om$ be its average over site
+permutations, and let $\overline\Om_k$ be the reduction to $k$ sites.
+Equivalently this reduction is obtained by sampling an ordered list of
+$k$ distinct sites uniformly and forgetting the list. The next result is
+about that average.
+
+\begin{theorem}[Ordered factors on a small block]\label{th:block}
+Under Assumptions~\ref{as:finite} and \ref{as:joint}, for every valid
+extension $\Om$ there is one finite probability measure $\nu_n$ on
+$\ord$ such that, simultaneously for $1\le k\le n$,
+\begin{equation}\label{eq:df}
+ \one{\overline\Om_k-\int_{\ord}R^{\otimes k}\,d\nu_n(R)}
+ \le \min\{2,A_1 k/\sqrt n\}.
+\end{equation}
+For $N\ge1$ one may take
+$A_1=\max\{8,4\sqrt N,2L_0\sqrt{8(N+1)}+R_0Q_0\}$.
+For fixed spaces the approximation converges whenever $k=o(\sqrt n)$.
+\end{theorem}
+
+Here the claim about a block has two qualifications. The operator is
+symmetrized, and the representation has an error. Neither qualification
+is needed for the one-site equivalence in \Prop{pr:infinite}.
+
+\begin{lemma}[Separating one site]\label{lm:decouple}
+Use the equal split of \Sec{sec:sample} on $\overline\Om$, with $A$ the
+larger block and $n\ge4N$. Write $\omega_{y,r}$ for the state of its
+first $r$ sites given $Y=y$. For $2\le r\le n/4$,
+\begin{equation}\label{eq:oneapart}
+ \E_Y\one{\omega_{Y,r}-\tau_Y\otimes\omega_{Y,r-1}}
+ \le 2L_0\sqrt{8(N+1)/n}.
+\end{equation}
+On the right of the tensor sign the state is on sites $2,\ldots,r$.
+\end{lemma}
+\begin{proof}
+Fix a setting $j$ and a count vector $y$. Take a Hermitian contraction
+$H$ on sites $2,\ldots,r$. Let $U'$ consist of all sites of $A$ outside
+those $r-1$ sites, so $|U'|\ge n/4$. With identities on unused factors
+and $b_{j,y}=\tr(\tau_yB_j)$, symmetry gives
+\begin{align*}
+ &\tr\left[(B_j\otimes H)
+       (\omega_{y,r}-\tau_y\otimes\omega_{y,r-1})\right]\\
+ &\hspace{14mm}=\tr\omega_y(\overline B_{j,U'}-Z_j\id)H
+           +(Z_j-b_{j,y})\tr\omega_yH .
+\end{align*}
+Cauchy--Schwarz for the positive functional $\tr\omega_y(\cdot)$ bounds
+the first term in absolute value by
+$\bigl[\tr\omega_y(\overline B_{j,U'}-Z_j\id)^2\bigr]^{1/2}$.
+The same bound applies to the second term by taking the expectation
+of the centered average. Both bounds are independent of $H$, which
+may therefore be chosen separately at every $y$.
+
+Reconstruct the difference in \eqref{eq:oneapart} on the first site
+only. Its identity coefficient is zero. For each $j\ge1$ the remaining
+operator coefficient has trace norm equal to the supremum just bounded,
+by trace-norm duality. Multiply by $\one{E_j}$ and sum. Averaging the
+square roots and using \eqref{eq:second} proves the result.
+\end{proof}
+
+\begin{proof}[Proof of \Th{th:block}]
+For $n\ge4N$ take the law of $R_Y$ from the proof of \Th{th:finite}.
+For $k\le n/4$ apply \Lm{lm:decouple} successively with $r=k,k-1,\ldots,2$
+at the same outcome $Y$. Tensoring with a state preserves trace norm.
+The triangle inequality and the product telescoping identity give
+\begin{align*}
+ \E\one{\omega_{Y,k}-R_Y^{\otimes k}}
+ &\le 2(k-1)L_0\sqrt{8(N+1)/n}
+       +k\,\E\one{\tau_Y-R_Y}\\
+ &\le A_1 k/\sqrt n.
+\end{align*}
+Ignoring the measurement gives $\E\omega_{Y,k}=\overline\Om_k$.
+For $k>n/4$ the bound by two suffices with the same law.
+For $n<4N$ take unit mass at the maximally mixed state. If $N=0$
+the assertion is exact.
+\end{proof}
+
+\begin{corollary}[Sharpness for fixed block length]\label{co:blocksharp}
+For each fixed $k\ge1$ and $m\ge3$, some fixed spaces require error
+of order $n^{-1/2}$ in \eqref{eq:df}.
+\end{corollary}
+\begin{proof}
+Trace out all but one site. The proposed approximant has a marginal in
+$\mix$, and partial trace contracts the trace norm of a Hermitian
+difference. The symmetric processes of \Prop{pr:perfect} have
+one-site distance of order at least $n^{-1/2}$.
+\end{proof}
+
+One cannot simply remove the averaging and keep a statement about a
+specified pair of sites. For example, give a single laboratory only an
+input qubit. Place a singlet at the first two sites and independent
+maximally mixed states elsewhere. These states pass the normalization
+test and have identical marginals for every $n\ge2$. The singlet
+projector has expectation one there, while on $R\otimes R$ its expectation
+is $(1-\tr R^2)/2\le1/4$, by the antisymmetric projection formula.
+Thus even arbitrarily long extensions need give no product approximation
+for that pair.

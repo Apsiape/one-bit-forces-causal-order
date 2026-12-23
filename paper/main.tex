@@ -1,0 +1,136 @@
+\pdfoutput=1
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{booktabs,array,enumitem,microtype,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{cleveref}
+\hypersetup{pdftitle={One bit of memory per laboratory forces a mixture of fixed causal orders. Unlimited reuse when each laboratory chooses its visit order},pdfauthor={Seth Douglas and Nidhal Mghirbi}}
+\pdfgentounicode=1
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\setlist{itemsep=2pt,topsep=4pt}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}{Assumption}
+\numberwithin{equation}{section}
+\newcommand{\Th}[1]{Theorem~\ref{#1}}
+\newcommand{\Lm}[1]{Lemma~\ref{#1}}
+\newcommand{\Prop}[1]{Proposition~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\Def}[1]{Definition~\ref{#1}}
+\newcommand{\As}[1]{Assumption~\ref{#1}}
+\newcommand{\Fig}[1]{Figure~\ref{#1}}
+\newcommand{\id}{\mathbf{1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Om}{\Omega}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\mix}{\mathcal K}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\Ext}{\mathcal E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}[1]{\lVert #1\rVert_1}
+\newcommand{\op}[1]{\lVert #1\rVert_\infty}
+\newcommand{\logb}{\log_2}
+\newcommand{\en}{S_*}
+\newcommand{\lab}{\mathcal L}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eqdef}{\coloneqq}
+\newcommand{\cmark}[1]{\textcolor{blue!40!black}{\textsf{\small #1}}}
+\definecolor{ink}{HTML}{173A57}
+\definecolor{teal}{HTML}{006D70}
+\definecolor{rust}{HTML}{9B482B}
+\tikzset{box/.style={draw=ink,rounded corners=2pt,fill=ink!4,align=center,inner sep=6pt,minimum height=8mm},
+greenbox/.style={box,draw=teal,fill=teal!6},arr/.style={-{Stealth[length=2mm]},semithick,ink},
+every picture/.style={font=\small\sffamily,text=ink}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\makeatletter
+\let\oldcaption\@makecaption
+\long\def\@makecaption#1#2{{\small\oldcaption{#1}{#2}}}
+\makeatother
+\raggedbottom
+\setlength{\emergencystretch}{1.4em}
+\widowpenalty=6000
+\clubpenalty=6000
+\title{One bit of memory per laboratory\\ forces a mixture of fixed causal orders\\[.35em]\large Unlimited reuse when each laboratory chooses its visit order}
+\author{\begin{tabular}{@{}c@{\qquad}c@{}}Seth Douglas & Nidhal Mghirbi\\[-1pt]\small\href{https://orcid.org/0009-0007-4708-3252}{0009-0007-4708-3252} & \small\href{https://orcid.org/0009-0005-6534-1118}{0009-0005-6534-1118}\end{tabular}\\[3pt]\normalsize\href{https://finite.works}{finite.works}}
+\date{23 December 2026}
+\begin{document}
+\makeatletter
+{\centering
+  {\LARGE\@title\par}\medskip
+  {\large\@author\par}\smallskip
+  \@date\par}
+\makeatother
+\renewenvironment{abstract}
+  {\par\medskip\small{\centering\bfseries\abstractname\par}\smallskip\noindent\ignorespaces}
+  {\par}
+\begin{abstract}
+Which processes allow unlimited reuse? Suppose each laboratory independently chooses its visit order in advance and can retain one classical bit between visits. On fixed finite spaces, exactly the mixtures of fixed causal orders qualify. At each length, one joint process must work for all allowed schedules and give the prescribed marginal at each use under depolarizing discard. Uses may be correlated. At every length, one bit and independent cyclic rotations impose exactly the normalization conditions of arbitrary joint operations. We give sharp worst-case distance exponents for finite reuse on suitable fixed spaces. With no memory or a common visit order, every process can be repeated. If visits can move only a bounded number of places, some processes outside the mixture set remain reusable even with unlimited quantum memory. Now consider a single exchangeable sequence with distinct parties across trials. Causal separability at arbitrarily large lengths forces almost every draw from its representing law to be causally separable. For each fixed $N\ge2$, separability through $N$ trials need not suffice.
+\end{abstract}
+\begin{center}\small
+The language models Claude Opus 5.5 and GPT-6.3 Astra assisted with this work.
+The authors take responsibility for every claim (see \hyperref[sec:method]{How this work was done}).\\[3pt]
+Archive and programs: \href{https://doi.org/10.5281/zenodo.25578881}{doi:10.5281/zenodo.25578881}.\\
+This paper was first deposited there on \mbox{23~December~2026}.
+\end{center}
+\noindent{\small\textit{Keywords}\quad causal order, process matrices, classical memory, exchangeability, quantum switch\par
+\noindent\textit{2020 MSC}\quad 81P45, 81P40, 94A17\par}
+\begingroup
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0pt}{1.7em}}
+\makeatother
+\small\setlength{\baselineskip}{11pt}\tableofcontents
+\endgroup
+\input{introduction}
+\input{setting}
+\input{results}
+\input{orders}
+\input{access}
+\input{marginals}
+\input{switch}
+\input{sampling}
+\input{two}
+\input{schedules}
+\input{exchange}
+\input{rate}
+\input{vote}
+\input{discussion}
+\appendix
+\input{blocks}
+\input{binary}
+\input{asymptotics}
+\input{discard}
+\input{advantage}
+\input{classical}
+\input{checks}
+\input{references}
+\end{document}

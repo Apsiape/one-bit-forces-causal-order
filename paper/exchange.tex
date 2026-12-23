@@ -1,0 +1,325 @@
+\section[The exchangeability question of Costa, Barrett and Shrapnel]{The exchangeability question\\of Costa, Barrett and Shrapnel}\label{sec:exchange}
+
+Costa, Barrett and Shrapnel close their discussion with the following
+sentence \cite[pp.~11--12, arXiv version 3]{CBS}.
+\begin{quote}
+“Even assuming exchangeability, our current result does not guarantee that a causally separable process can be written as a mixture of i.i.d. causally separable ones, and it is a compelling open question whether such an extension holds.”
+\end{quote}
+
+There are two readings. For the \emph{sequence}, the answer is yes.
+Separability at arbitrarily large lengths suffices for the unique
+representing law to be supported on separable components. For a
+\emph{finite member} of an exchangeable sequence the answer is no.
+\Prop{pr:twoCBS} gives a two-trial member in all three global classes.
+Yet every representation of that member as a mixture of i.i.d.\
+single-trial processes assigns positive weight to nonseparable processes.
+
+We use \As{as:cbs} throughout. In particular, all $mn$ parties are
+separate. In the static case the conclusion puts each draw in $\mix$,
+where it can itself be a mixture. For example, a law concentrated on
+a mixture of opposite directed channels repeats that mixture
+independently. With the trials separate one can concatenate the
+resulting orders. With joint access to matching parties the product
+can fail. This is why the conclusion here differs from the support
+on $\ord$ in the proof of \Prop{pr:infinite}.
+
+We first turn a product inequality into a support conclusion.
+\Prop{pr:staticbound} proves the inequality for arbitrary interleavings
+of fixed orders. For recursive separability \Lm{lm:tree} builds
+positive operators one party at a time and \Th{th:recursive} uses
+them at the actual first party. We then treat ancillary inputs and
+give counterexamples for every finite cutoff.
+
+\subsection{A product inequality detects mass outside a class}
+
+Let $\mathcal C$ be a closed convex cone of positive operators,
+normalized by taking its trace-one slice. Its dual $\mathcal C^*$
+uses the real trace pairing. A \emph{strict witness} here means a
+Hermitian $F$ strictly positive in expectation throughout that slice.
+It may have negative eigenvalues.
+
+\begin{lemma}[Mass outside a supporting half-space]\label{lm:mass}
+Suppose for a strict witness there is $\delta>0$ such that
+$T=\id-\delta F\ge0$ and
+$\tr(T^{\otimes n}R_n)\le1$. Under \As{as:cbs}, for $\eta>0$,
+\begin{equation}\label{eq:mass}
+ \mu\{\sigma:\tr(F\sigma)\le-\eta\}\le (1+\delta\eta)^{-n}.
+\end{equation}
+If for every such $F$ one choice of $\delta$ works along an
+unbounded set of lengths, $\mu$ is supported on the slice.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:law} the integrand is $(1-\delta\tr(F\sigma))^n$.
+It is nonnegative everywhere and at least $(1+\delta\eta)^n$
+on the stated event. This proves \eqref{eq:mass}. If a point of
+the support were outside the slice, strict separation and absorbing
+a scalar into identity would give a witness positive on the slice
+and negative on a neighborhood of that point by a fixed margin.
+That neighborhood has positive mass, contradicting the bound as
+$n$ tends to infinity along the available lengths.
+\end{proof}
+
+The operator $T$ need not be a measurement effect. Indeed the
+possibility that its expectation exceeds one on some processes is
+what makes the test work.
+
+\begin{proposition}[Total orders, including interleavings]\label{pr:staticbound}
+For every strict witness on $\mix$ there is $\delta>0$ such that
+$T=\id-\delta F\ge0$ and $\tr(T^{\otimes n}X)\le1$ on every normalized
+mixture $X$ of total orders of the $mn$ parties.
+\end{proposition}
+\begin{proof}
+For an order $\pi$ let $V_\pi$ be the span of its permitted basis
+terms, identity included. Write $F=P_\pi+L_\pi$ with $P_\pi\ge0$
+and $L_\pi\perp V_\pi$. Indeed the trace-preserving orthogonal
+projection onto $V_\pi$ sends the positive cone to a closed cone,
+since converging projections have trace-bounded positive preimages.
+Duality in $V_\pi$ gives the decomposition as in \Lm{lm:completion}.
+Choose $\delta>0$ small enough that $T\ge0$. Then
+$0\le T\le\id-\delta L_\pi$ for every $\pi$.
+
+A global order induces an order $\pi_i$ on each trial $i$.
+The tensor product of the positive upper bounds dominates
+$T^{\otimes n}$. Expand it. In every nonconstant basis term, the
+globally latest active party is latest in its own selected trial.
+It has an output factor, since that trial contributes a term of
+$L_{\pi_i}$. The expectation vanishes on this global order by
+\Lm{lm:support}. The product of upper bounds consequently has
+expectation one. Average over global orders.
+\end{proof}
+
+\subsection{A recursive branch determines the next party to test}
+
+For a finite set $S$ of parties write $\mathcal C(S)$ for the
+unnormalized recursively CS cone, with $\mathcal C(\varnothing)=
+\R_+$. Write $D=S\setminus\{a\}$ locally, and use $a$ as a space
+label for the whole input and output pair. For Hermitian $M$ there
+put $X[M]=\Tr_a[(M\otimes\id_D)X]$.
+
+\begin{lemma}[First-party cones]\label{lm:cones}
+The cone $\mathcal C(S)$ is closed and, for $S\ne\varnothing$,
+is the sum over $a\in S$ of branches $\mathcal B_a(S)$ given by
+\begin{equation}\label{eq:branch}
+ X\ge0,\qquad
+ \Tr_D X\in\operatorname{Herm}(I_a)\otimes\R\id_{O_a},\qquad
+ X[M]\in\mathcal C(D)\quad\text{for all }M\ge0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Every positive $M$ is a multiple of a scaled instrument element,
+since a sufficiently small multiple is bounded by the depolarizing
+test. The last condition in \eqref{eq:branch} says that every such
+outcome leaves a recursively separable residual process, of weight
+$\tr X[M]$ independent of subsequent deterministic tests. A zero
+weight forces the positive residual operator to vanish. The middle
+condition makes the weights sum to $\tr X$ for every channel.
+Conversely independence of the total weight from that channel
+annihilates every perturbation with zero output trace, giving the
+middle condition. This recovers the first-party recursion of
+\cite[Def.~3, Eq.~(9)]{WAB}. Each branch is closed by induction.
+In a convergent sum of positive branches their individual traces
+are bounded, so subsequences converge simultaneously. This proves
+closedness of the sum.
+\end{proof}
+
+\begin{lemma}[Decomposition of a strict witness]\label{lm:dual}
+For each strict $F$ on $\mathcal C(S)$ and each possible first
+party $a$, there is a finite decomposition
+\begin{equation}\label{eq:dual}
+ F=P_a+L_a\otimes\id_D+\sum_h M_{ah}\otimes G_{ah},
+\end{equation}
+where $P_a,M_{ah}\ge0$, $\Tr_{O_a}L_a=0$ and each $G_{ah}$ is
+strict on $\mathcal C(D)$.
+\end{lemma}
+\begin{proof}
+The right sides, including the empty sum over $h$, form a convex
+cone. Its dual is exactly $\mathcal B_a(S)$. Testing against
+$P_a$ and the linear space of $L_a$ gives the first two conditions
+in \eqref{eq:branch}. Testing against product terms gives the third
+by bipolarity, since adding $\epsilon\id_D$ approximates every
+residual dual element by strict ones. Thus the closure of the cone
+of right sides is $\mathcal B_a(S)^*$.
+
+The normalized branch is compact. Strict positivity gives a positive
+minimum there, placing $F$ in the interior of that closure. An interior
+point of a convex cone's closure is in the cone itself. Indeed choose
+a small full-dimensional simplex around the point in the closure
+and approximate the vertices by cone elements while keeping the point
+in the simplex. Convexity now supplies \eqref{eq:dual}.
+\end{proof}
+
+\begin{lemma}[Positive tests for any first party]\label{lm:tree}
+For each strict $F$ there exists $s_F>0$ such that for
+$0<s\le s_F$, $T_F(s)=\id-sF$ is positive and, for every possible
+first party $a$,
+\begin{equation}\label{eq:tree}
+ T_F(s)\le E_{a0}\otimes\id_D+
+       \sum_h E_{ah}\otimes T_{G_{ah}}(s/b_{ah}).
+\end{equation}
+The $E$'s form a scaled instrument, the $b_{ah}$ are positive,
+and every residual test is positive and satisfies the same rule
+on the remaining parties. A test on the empty set is a scalar in
+$[0,1]$.
+\end{lemma}
+\begin{proof}
+Choose \eqref{eq:dual} separately for each $a$. Take positive
+$b_{ah}$ small enough that $\sum_h b_{ah}M_{ah}\le\id_a/2$.
+Put $E_{ah}=b_{ah}M_{ah}$ and
+$E_{a0}=\id_a-sL_a-\sum_h E_{ah}$. For small $s$ these are
+positive. Their sum has output trace $d_{O_a}\id_{I_a}$.
+The right side of \eqref{eq:tree} minus the left is $sP_a$.
+There are finitely many choices and terms. Shrink $s_F$ to guarantee
+$T_F(s)\ge0$ and $s_F\le b_{ah}s_{G_{ah}}$ in every case.
+Induction gives the latter constants, since one party is removed
+at each step. The empty-set case has $F>0$ scalar. An identity
+factor can always be continued with the single instrument element
+$\id_a$ and residual identity.
+\end{proof}
+
+\begin{theorem}[Product inequality for recursive separability]\label{th:recursive}
+For every strict one-trial witness $F$ on the recursive cone, take
+$\delta=s_F$. At every length and on every globally recursive CS
+operator $X$,
+\[
+ \tr\bigl[T_F(\delta)^{\otimes n} X\bigr]\le\tr X .
+\]
+\end{theorem}
+\begin{proof}
+More generally take a product of residual tests of \Lm{lm:tree},
+including identities, on disjoint residual trials. Induct on the
+total number of remaining parties. Scalar leaves give the base.
+Split $X$ by its first party using \Lm{lm:cones}. On a branch where
+$a$ is first in trial $i$, apply \eqref{eq:tree} only to the factor
+for trial $i$. The other tests are positive, so tensoring preserves
+the inequality. Contract each instrument element into the branch.
+The residual operator is globally recursive CS by \eqref{eq:branch}.
+The induction hypothesis bounds each term by its residual trace.
+These traces sum to the branch trace, by the first-party marginal
+condition. Sum over the branches.
+\end{proof}
+
+The induction follows the global first party wherever it occurs.
+Conditioning instead on a chosen whole trial could condition on a
+future event and would not be justified by the recursion.
+
+\subsection{Ancillary inputs and the converse}
+
+\begin{proposition}[Extensible separability]\label{pr:ancilla}
+If $R_n$ is ECS at arbitrarily large lengths, then $\mu$-almost
+every $\sigma$ in \eqref{eq:law} is ECS.
+\end{proposition}
+\begin{proof}
+For any fixed finite joint input ancilla $\omega$ on one trial,
+adjoin $\omega^{\otimes n}$. The enlarged process is recursively
+CS at the given lengths. Its representing law is the image under
+$\sigma\mapsto\sigma\otimes\omega$. \Th{th:recursive} and
+\Lm{lm:mass} place this image almost surely in the recursive cone.
+Intersect the full-measure sets for countably many dimension lists
+and countable dense sets of states in each. Closedness in
+\Lm{lm:cones} and continuity give all finite ancillas simultaneously.
+\end{proof}
+
+\begin{proposition}[Products on disjoint parties]\label{pr:converse}
+For any of the three classes, support of $\mu$ on the one-trial
+class implies membership of $R_n$ in the global class for all $n$.
+\end{proposition}
+\begin{proof}
+For static orders concatenate the orders of successive trials
+and mix. For recursive CS, decompose the first factor at its
+first party. Tensor each branch with the second factor on disjoint
+parties. Its first-party marginal still has the required form,
+and the conditional operator is a product with a smaller first
+factor. Induction down to a scalar proves the assertion by
+\eqref{eq:branch}.
+
+For ECS we use the equivalence in \cite[Appendix D]{WAB} and
+the positive decomposition of \cite[Theorem~4, Eqs.~(7)--(9)]{WAB26}.
+See also \cite{WP}. The decomposition assigns a positive operator
+to each total history of parties. For each nonempty prefix, sum
+over its continuations and trace the suffix. The resulting operator
+must have identity on the last output of the prefix. Concatenate
+the histories of the factors, tensor their positive operators and
+assign zero to other histories. For a prefix with nonzero sum, earlier
+complete factors remain intact and later untouched factors give
+scalar traces. The required identity is exactly the prefix condition
+in the factor containing the last party. This proves closure under
+products. All three classes are closed and convex, for ECS by
+intersection over input extensions, so the integral belongs as well.
+\end{proof}
+
+Combining \Lm{lm:mass}, \Prop{pr:staticbound}, \Th{th:recursive} and
+\Prop{pr:ancilla} proves necessity in \Th{th:cbs}. Only the converse
+for ECS uses the positive history characterization.
+
+\subsection{A separable pair can require nonseparable components}
+
+Use $S_{\rm P}=U+V$ and $t=4/7$ from \Prop{pr:inversion}. Both
+$\rho_t$ and $\rho_{-t}$ are valid by the same support and positivity
+tests. For a two-party process $\sigma$ in any of the three classes
+we have $|s(\sigma)|\le1$, where $s(\sigma)=\tr(S_{\rm P}\sigma)$.
+
+\begin{proposition}[Two trials]\label{pr:twoCBS}
+The exchangeable sequence
+$R_n=(\rho_t^{\otimes n}+\rho_{-t}^{\otimes n})/2$ has a
+two-trial member in all three global classes. This member is outside
+even the convex hull of products of two possibly different
+causally separable single trials.
+\end{proposition}
+\begin{proof}
+Set $c=t^2=16/49$. Direct expansion gives
+\[
+ R_2=\frac{\id+c S_{\rm P}\otimes S_{\rm P}}{256}
+    =\frac12\sum_{Q\in\{U,V\}}
+          \frac{\id+2c S_{\rm P}\otimes Q}{256}.
+\]
+The two summands before weighting are states since
+$(S_{\rm P}\otimes Q)^2=2\id$ and $8c^2<1$. Put both parties of
+trial one first, in either order. Then use $AB$ on trial two for
+$Q=U$ and $BA$ for $Q=V$. Every nonconstant term ends at a party
+with input only. These are total orders of the four separate parties.
+Yet $\tr[(S_{\rm P}\otimes S_{\rm P})R_2]=4c=64/49$.
+Every stated product scores at most one, and so does its convex hull.
+\end{proof}
+
+\begin{proposition}[Every finite cutoff]\label{pr:cutoff}
+For each $N\ge3$ an exchangeable sequence exists that belongs to
+all three global classes through $N$, while no member at lengths
+$3\le n\le N$ is a mixture of powers of CS processes.
+\end{proposition}
+\begin{proof}
+Use $\epsilon=(1+2t)^{-N}$ and set
+$R_n=(1-\epsilon)\rho_0^{\otimes n}+\epsilon\rho_t^{\otimes n}$.
+The sum of absolute nonconstant Pauli coefficients relative to
+identity is $\epsilon[(1+2t)^n-1]<1$ for $n\le N$. Every word is
+a product of $U,V$ or identity across separate trials. Choose
+orders individually and concatenate them. Thus identity plus that
+word, divided by $16^n$, is positive and ordered. Mixing these states
+with the displayed coefficients and assigning the spare weight to
+white noise proves global static membership.
+
+In any three distinct trials, the third product moment of $S_{\rm P}$
+minus its second product moment on the first two equals
+$\epsilon(2t)^2(2t-1)>0$. For a mixture of powers of CS processes
+it is the average of $s^2(s-1)\le0$, an impossibility.
+\end{proof}
+
+The law in the last example depends on the cutoff. Both examples
+are explicit mixtures of powers of valid processes and hence obey
+the discard requirement for the entire exchangeable sequence.
+
+\begin{proposition}[An explicit bound on separable lengths]\label{pr:weak}
+If a law on this two-party space assigns mass $p$ to $\rho_{4/7}$,
+every globally recursive CS member satisfies $p(37/35)^n\le1$.
+\end{proposition}
+\begin{proof}
+Take $x=2/3$ and $T=(\id+xS_{\rm P})/(1+x)\ge0$. If $A$ is first,
+use $U\le\id$ to get $T\le\id+xV/(1+x)$. This upper bound is
+realized by reading the sign of $Z$ on $A$'s input, depolarizing its
+output and using the scaled channel $\id\pm x X_{B_I}Z_{B_O}/(1+x)$
+at $B$. If $B$ is first use $V\le\id$ instead, read its input and
+use $\id\pm xZ_{A_O}/(1+x)$ at $A$. The induction of
+\Th{th:recursive} applies with these positive upper bounds and
+deterministic residual channels. Thus the product expectation is
+at most one. The component has expectation
+$(1+2tx)/(1+x)=37/35$, and all other contributions are nonnegative.
+\end{proof}

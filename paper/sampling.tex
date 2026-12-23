@@ -1,0 +1,187 @@
+\section{A finite extension bounds the distance to the mixture set}\label{sec:sample}
+
+We prove the distance bound in three steps. \Lm{lm:center} controls a
+list of empirical coefficients. \Lm{lm:predict} transfers the estimate
+to an actual conditional density matrix on unmeasured sites.
+\Lm{lm:repair} enforces the order exactly. This last step is needed
+because conditioning a process state on measurement results need not
+produce a valid process.
+
+\subsection{Disjoint groups detect incompatible signals}
+
+Use \Lm{lm:sym} to symmetrize. For the moment the measurement argument
+requires only validity. Allocate disjoint groups $G_j$ of at least $s$
+sites to the settings $j=1,\ldots,N$. At every site of $G_j$ measure
+the two effects $(\id\pm B_j)/2$ and record the sign. Let $Z_j$ be the
+mean sign in $G_j$. An unallocated site can be left untouched. Each
+setting uses a separate group even when several observables commute.
+
+\begin{lemma}[Centered tests]\label{lm:center}
+For every blocking family $F$ and $u\ge0$,
+\begin{align}
+ \Pr\{\min_{j\in F}|Z_j|>u\}
+ &\le 2(2^{|F|}-1)\exp(-su^2/2),\label{eq:tail}\\
+ \E e(Z)&\le T_{\rm emp}/\sqrt s,\qquad
+ T_{\rm emp}=\sqrt{2\pi}\sum_{F\in\F}(2^{|F|}-1).\label{eq:temp}
+\end{align}
+Both bounds apply to arbitrary valid grouped states.
+\end{lemma}
+\begin{proof}
+Let $U_j$ indicate $|Z_j|>u$, and let $q_j$ be its probability on
+$|G_j|$ independent fair signs. In the Walsh expansion on the sign
+cube, $U_j-q_j$ has zero constant coefficient. For any subset of sites
+the expectation of the product of their signs is the expectation of
+the product of their observables. This follows by summing each measured
+sign against its two effects.
+
+Every monomial in $\prod_{j\in F}(U_j-q_j)$ thus inserts at least one
+copy of each $B_j$. Since the sites are distinct, none of their local
+factors can cancel. The input and output unions are exactly those of
+$F$. The support rule gives
+\begin{equation}\label{eq:center}
+ \E\prod_{j\in F}(U_j-q_j)=0.
+\end{equation}
+Expand this equality and isolate $\E\prod_j U_j$. Each other term
+contains at least one $q_j$ and has magnitude at most $\max_j q_j$.
+The fair probability obeys $q_j\le2\exp(-|G_j|u^2/2)$, since the
+single-sign moment generating function $\cosh x$ is bounded by
+$\exp(x^2/2)$ and the exponential Markov bound can be applied in
+both directions. This proves \eqref{eq:tail}. Sum over the finite
+family in \eqref{eq:block} and integrate from zero to infinity to
+obtain \eqref{eq:temp}.
+\end{proof}
+
+For example, take two opposite directed terms $B_f,B_r$. The identity
+reads $\Pr(U_f=U_r=1)=q_f\Pr(U_r=1)+q_r\Pr(U_f=1)-q_fq_r$.
+Either direction may be detected with high probability. Joint detection
+is bounded by the sum of two noise probabilities. The reference noise
+enters only through centering.
+
+\subsection{The observed counts predict an unmeasured site}
+
+Split the $n$ sites into two blocks whose sizes differ by at most one.
+Let $A$ be the untouched block and $B$ the measured block for this
+argument. Divide $B$ as evenly as possible into the $N$ groups, and let
+$Y$ list their counts of plus signs. For $n\ge4N$ each group has size
+at least $n/(4N)$. Write $p_y=\Pr(Y=y)$, $\omega_y$ for the conditional
+state of $A$, and $\tau_y$ for any one of its single-site marginals.
+The remaining sites are symmetric. Null outcomes may be ignored.
+For $U'\subseteq A$ of size $u'\ge1$, let
+\[
+ \overline B_{j,U'}=\frac1{u'}\sum_{i\in U'}B_j^{(i)}.
+\]
+
+\begin{lemma}[Conditional second moment]\label{lm:predict}
+For a symmetric extension, $\sum_y p_y\tau_y=\rho$ and
+\begin{equation}\label{eq:second}
+ \E_Y\tr\omega_Y
+       (\overline B_{j,U'}-Z_j\id)^2
+ \le 2\left(\frac1{u'}+\frac1{|G_j|}\right).
+\end{equation}
+In particular, for $n\ge4N$,
+\begin{equation}\label{eq:cond}
+ \E e(\tau_Y)\le \frac{Q_0}{\sqrt n},\qquad
+ Q_0=2\sqrt N\,T_{\rm emp}+N\sqrt{8(N+1)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Ignoring the measurement returns the original marginal. To prove
+\eqref{eq:second}, imagine measuring setting $j$ on $U'$ as well.
+Conditional on $Y$, the mean of this new average equals
+$\tr\omega_Y\overline B_{j,U'}$. Its second moment is at least
+$\tr\omega_Y\overline B_{j,U'}^2$. Cross terms agree, and each diagonal
+square of a sign equals one while $B_j^2\le\id$.
+
+Discard the results outside $G_j$ and $U'$. All signs in these two sets
+now have a common pair expectation $r$ at distinct sites, by symmetry.
+Expanding the expected squared difference of the two empirical averages
+gives
+\[
+ (1-r)\bigl(1/u'+1/|G_j|\bigr).
+\]
+This is at most the right side of \eqref{eq:second}. The calculation uses only the common
+pair expectation.
+
+Take $U'=A$. The conditional squared error of the mean is at most
+the corresponding second moment by nonnegative variance. Thus each
+$\tr(\tau_YB_j)$ differs from $Z_j$ in expected absolute value by at
+most $\sqrt{8(N+1)/n}$. The function $e$ is 1-Lipschitz in the maximum
+norm, being a minimum of maxima of absolute coordinate values. Bound
+the largest error by the sum, and use \eqref{eq:temp} with
+$s\ge n/(4N)$.
+\end{proof}
+
+The conditional states enter with their actual probabilities. One need
+never divide an error bound by the probability of a rare outcome.
+This feature will also let us average entropy bounds.
+
+\subsection{Projection onto a chosen order}
+
+\begin{lemma}[Restoring positivity]\label{lm:repair}
+For any state $T$ and order $\pi$, there exists $R\in\mix_\pi$ with
+\begin{equation}\label{eq:repair}
+ \one{T-R}\le R_0 e_\pi(T),\qquad R_0=(1+2D)L_0 .
+\end{equation}
+The same estimate holds for a subspace obtained by imposing any list
+of vanishing nonconstant coefficients, with the maximum taken over that list.
+\end{lemma}
+\begin{proof}
+Delete the excluded coefficients in the reconstruction of $T$, obtaining
+a trace-one Hermitian $T'$. The deleted part has trace norm at most
+$\delta=L_0 e_\pi(T)$. Thus $T'\ge-\delta\id$ and
+\[
+ R=\frac{T'+\delta\id}{1+D\delta}
+\]
+is a state in the required affine space. Subtract $T$ using this same
+denominator. Since $\one{\id-DT}\le2D$, the difference has norm at most
+$(1+2D)\delta$. The argument only used the specified list.
+\end{proof}
+For independent powers, projection followed by mixing with the identity
+is also used in \cite[Theorem~2, pp.~6--7]{Tao}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\fill[teal!7] (0,0) ellipse (3.0 and 1.35);
+\draw[teal] (0,0) ellipse (3 and 1.35);
+\draw[ink] (-3.65,0)--(4.4,0);
+\draw[teal,very thick] (-3,0)--(3,0);
+\coordinate (t) at (1.5,.58);
+\coordinate (p) at (3.95,0);
+\coordinate (r) at (2.15,0);
+\fill (t) circle (2pt) node[above left] {$T$};
+\fill (p) circle (2pt) node[below] {$T'$};
+\fill (r) circle (2pt) node[below] {$R$};
+\fill (0,0) circle (2pt) node[below] {$\id/D$};
+\draw[arr,dashed,shorten >=3pt,shorten <=3pt] (t)--(p);
+\draw[arr,rust,shorten >=3pt,shorten <=3pt] (p)--(r);
+\node at (-1.27,.58) {states};
+\node[teal] at (-1.52,-.44) {ordered states};
+\node[align=left,anchor=west] at (4.6,.38) {delete excluded terms,\\then mix with $\id/D$};
+\end{tikzpicture}
+\caption{Schematic section of the trace-one space. The affine projection
+can lose positivity. Mixing towards the maximally mixed state stays in
+the chosen affine space.}\label{fig:repair}
+\end{figure}
+
+\begin{theorem}[Finite distance]\label{th:finite}
+Every $\rho\in\Ext_n$ satisfies $\dist_1(\rho,\mix)\le A_0/\sqrt n$ with
+$A_0=\max\{4\sqrt N,R_0Q_0\}$ for $N\ge1$.
+\end{theorem}
+\begin{proof}
+For $n\ge4N$ symmetrize and use \Lm{lm:predict}. At each count vector
+choose a minimizing order for $\tau_y$ and the corrected $R_y$ of
+\Lm{lm:repair}. Then
+\[
+ \sigma=\sum_y p_yR_y\in\mix,\qquad
+ \one{\rho-\sigma}\le\sum_y p_y\one{\tau_y-R_y}
+ \le R_0Q_0/\sqrt n .
+\]
+For smaller $n$, two states have distance at most two.
+\end{proof}
+
+Consequently a marginal at distance $\epsilon>0$ cannot extend beyond
+$A_0^2/\epsilon^2$ sites. The constants deliberately count all blocking
+families. For a given set of ports it is enough in \eqref{eq:temp} to
+sum over inclusion-minimal families, since every blocking family contains
+one and the minimum can only increase on passing to that subfamily.

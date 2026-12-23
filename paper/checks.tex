@@ -1,0 +1,56 @@
+\clearpage
+\section{Finite checks and numerical values}\label{app:checks}
+
+The programs use Python 3.11 or later and its standard library.
+Run them in the directory containing \texttt{main.tex}.
+Each command requires its assertions to pass.
+
+\begin{verbatim}
+python -I -B anc/check_quantum.py
+python -I -B anc/check_schedules.py
+python -I -B anc/switch.py
+python -I -B anc/qubits.py
+python -I -B anc/votes.py
+\end{verbatim}
+
+\paragraph{One bit and separate parties.}
+The first program uses sparse integer matrices and rational Schur
+elimination through dimension 256. It recovers the Pauli score $8/7$,
+opposite-visit normalization $65/49$, two-trial score $64/49$ and
+product test $37/35$. It checks the two order assignments,
+the unequal-marginal witness and cutoff sums through nine.
+For one qubit input and output per visit the local span dimensions
+for product channels, one list, all rotations and joint channels are
+$(2197,3277,4033,4033)$ at three visits. A transition calculation
+checks the stored sign through six visits, and noisy links including
+complete erasure through five.
+
+\paragraph{Schedules.}
+The second program enumerates the displacement lists and phases and
+all relative rankings through seven visits. It checks the flag
+inequalities on all sign and flag values, the majority score through
+twelve visits and the reduced sign transform through five. The
+interval and boundary identities hold on every binary string
+through length nine. Open and closed paths give one and two consistent
+assignments.
+
+\paragraph{The switch and the two-use minimum.}
+The third program checks 120 link matrix elements by integer phase
+sums and checks both upstream controls. Among $65536$ Pauli pairs
+the independent switch has $72,0,36$ conflicting coefficients for
+joint, synchronized and opposite visits, respectively, counted as
+polynomials in the branch weight. The constant branches pass.
+The fourth program enumerates the same number of pairs for the
+Pauli optimization, leaving seven strings after averaging. The
+determinant and partial traces agree on a five-point grid per
+variable, sufficient for degree at most four. Endpoints use rational
+arithmetic. Decimal bisection gives $x_*\simeq0.1825323451$ and
+costs $0.0465660156$ and $0.0591769218$ bits.
+
+\paragraph{Binary records.}
+The last program checks vote weights at two through twelve uses.
+At three uses it checks all $262144$ records and $185192$ forbidden
+terms per table. Only the rule $1/2+S_3/16$ of the four tested passes
+arbitrary discard. A miscalibrated vote fails. Rational bounds give
+$(1.02632,1.02633)$ bits at $301$ uses. Printed logarithms are
+numerical. The general results follow from the proofs.

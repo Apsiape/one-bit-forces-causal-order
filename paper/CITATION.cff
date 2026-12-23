@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the article when using its results or replay programs."
+title: "One bit of memory per laboratory forces a mixture of fixed causal orders. Unlimited reuse when each laboratory chooses its visit order"
+authors:
+  - family-names: Douglas
+    given-names: Seth
+    orcid: "https://orcid.org/0009-0007-4708-3252"
+  - family-names: Mghirbi
+    given-names: Nidhal
+    orcid: "https://orcid.org/0009-0005-6534-1118"
+type: software
+preferred-citation:
+  type: article
+  title: "One bit of memory per laboratory forces a mixture of fixed causal orders. Unlimited reuse when each laboratory chooses its visit order"
+  authors:
+    - family-names: Douglas
+      given-names: Seth
+    - family-names: Mghirbi
+      given-names: Nidhal
+  notes: "Preprint, 23 December 2026. Archive doi:10.5281/zenodo.25578881"

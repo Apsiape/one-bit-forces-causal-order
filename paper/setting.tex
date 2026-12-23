@@ -1,0 +1,326 @@
+\section{Setting and assumptions}\label{sec:setting}
+
+A use consists of one input and one output for each laboratory. We call
+this collection a \emph{trial}, or a \emph{site} when indexing factors of
+a joint state. A visit is one laboratory's operation in one trial.
+The causal order in one trial orders \emph{laboratories}. A schedule at
+one laboratory orders \emph{trials}. We first specify the tests, then
+the order sets, the distance and the correlation cost. All logarithms in information
+quantities have base two.
+
+\subsection{One use and many uses}
+
+\begin{assumption}[Finite systems]\label{as:finite}
+There are $m$ laboratories in a set $\lab$. Their input and output
+spaces $I_a,O_a$ are finite dimensional, with dimensions $d_{I_a},d_{O_a}$
+that stay fixed as $n$ grows. We allow a trivial space of dimension one.
+Classical systems use finite alphabets in specified bases.
+\end{assumption}
+
+We write $\mathcal H=\bigotimes_{a\in\lab}(I_a\otimes O_a)$,
+$D=\dim\mathcal H$ and $d_O=\prod_a d_{O_a}$. The identity is $\id$.
+We use unnormalized channel Choi matrices, with the transpose in the
+contraction absorbed into the convention for the local matrices. The set
+of channels at $a$ consists of
+$J_a\ge0$ with $\Tr_{O_a}J_a=\id_{I_a}$. A classical channel is a
+stochastic matrix, represented diagonally by its conditional probabilities.
+
+\begin{definition}[Process]\label{df:process}
+A process is a positive operator $W$ on $\mathcal H$ satisfying
+\begin{equation}\label{eq:valid}
+ \tr\bigl[W\bigotimes_{a\in\lab}J_a\bigr]=1
+ \qquad\text{for every choice of local channels.}
+\end{equation}
+We work with the state $\rho=W/d_O$. In the classical case we use
+diagonal $W$ and write $P(i,o)=W(i\mid o)/d_O$.
+\end{definition}
+
+Indeed $J_a=\id/d_{O_a}$ is the channel that discards the input and
+prepares a maximally mixed output. Inserting those channels in
+\eqref{eq:valid} gives $\tr W=d_O$. In the classical case constant
+sends fix any tuple $o$ and give $\sum_i W(i\mid o)=1$. Thus $P$ is
+the distribution of the entire record of received and sent symbols with
+independent uniform sends. A diagonal process passes all quantum tests
+because the diagonal of each channel is stochastic.
+
+\begin{assumption}[Common marginal and discard]\label{as:marg}
+At length $n$, a single positive operator $\Om$ on $\mathcal H^{\otimes n}$
+must pass all allowed tests. We insert the depolarizing channel separately
+at every unused port. The marginal at each label must be the same
+prescribed state $\rho$.
+\end{assumption}
+
+Scale a local channel by writing $M_a=d_{O_a}J_a$, so the depolarizing
+test is $\id$. Scale a strategy on $n$ visits by $d_{O_a}^n$ in the
+same way. The global test of deterministic strategies $C_a$ reads
+\begin{equation}\label{eq:test}
+ \tr\bigl[\Om\bigotimes_a C_a\bigr]=1.
+\end{equation}
+The identity test fixes $\tr\Om=1$. Positivity gives nonnegative
+probabilities for instrument outcomes. Discard is ordinary partial
+trace on the normalized operator.
+
+\begin{assumption}[Sequential visits]\label{as:visits}
+A schedule specifies a permutation of the labels for each laboratory.
+The allowed set of tuples is $\mathcal S_n$. Each tuple is chosen
+before the run. At each visit a channel acts on the current input and
+a private register, returning the output and the updated register.
+The register starts in a fixed state and is discarded at the end.
+It carries all information retained between visits. The channels may
+depend on the schedule and the visit number. We test all such strategies
+for each allowed tuple.
+\end{assumption}
+
+A register with one state carries no information. A bit has two
+classical states. A larger register may be classical or quantum and
+can carry the bit perfectly. Memory of unrestricted size means that
+all finite register dimensions are allowed. The local strategies in
+\eqref{eq:test} form a product. Randomizing them in advance preserves
+normalization by linearity.
+
+\begin{definition}[Visit orders]\label{df:schedules}
+With free choice, $\mathcal S_n$ contains every tuple. For independent
+rotations each laboratory may start at any point of the cycle
+$1,2,\ldots,n,1$ and traverse it once. For displacement $w_n\ge0$,
+an integer, all permutations with $|\operatorname{pos}(i)-i|\le w_n$
+are allowed independently, where $\operatorname{pos}(i)$ is the
+position of label $i$ in the list. Set $b_n=\min(n,w_n+1)$.
+For a single prescribed pair of lists, let $L_n$ be the largest
+number of labels that occur in reverse relative order in the two
+lists. In synchronized access all laboratories follow the same list.
+\end{definition}
+
+\begin{assumption}[Joint control]\label{as:joint}
+In the strongest model each laboratory may apply an arbitrary channel
+from $I_a^{\otimes n}$ to $O_a^{\otimes n}$. The normalization condition
+is \eqref{eq:valid} on these grouped spaces for $d_O^n\Om$.
+\end{assumption}
+
+\begin{definition}[Extension and unlimited reuse]\label{df:extension}
+An $n$-use extension passes \As{as:marg} and the tests of the stated
+access model. Under joint control write $\mathcal A_n(\rho)$ for its
+feasible set and $\Ext_n$ for the possible marginals.
+Unlimited reuse means existence at \emph{every} length. We impose
+neither permutation symmetry nor consistency between solutions at
+different lengths. In \Sec{sec:marginals} we also allow a list of
+different prescribed marginals, keeping the same discard rule.
+\end{definition}
+
+\subsection{The two sets of orders}
+
+\begin{definition}[Fixed order and static mixture]\label{df:K}
+For a permutation $\pi=(a_1,\ldots,a_m)$ we write $\mix_\pi$ for states
+compatible with that order. Recursively, with $a=a_m$ last, such a state
+has the form
+\begin{equation}\label{eq:comb}
+ \rho=R\otimes\frac{\id_{O_a}}{d_{O_a}},\qquad
+ \Tr_{I_a}R=\rho_{\rm prev}\in\mix_{(a_1,\ldots,a_{m-1})}.
+\end{equation}
+The empty state is the scalar one. We set
+\[
+ \ord=\bigcup_\pi\mix_\pi,\qquad \mix=\conv\ord.
+\]
+The same definition on grouped spaces gives $\mix_\pi^{[n]}$ and
+$\mix^{[n]}$. An element of $\mix^{[n]}$ is called a mixture of
+aggregate orders.
+\end{definition}
+
+These are the trace constraints of a deterministic sequential network
+with a final discard \cite[Theorem~3]{CDP}. They imply normalization by
+contracting the last channel and iterating. In the classical case one can
+sample each next input using just the preceding inputs and outputs.
+Indeed the next input kernel is the ratio of successive prefix
+probabilities where the earlier prefix has positive probability. Its
+value on a null prefix is arbitrary. Conversely such sampling gives
+\eqref{eq:comb} by summation.
+
+The label in a static mixture is sampled before any laboratory acts.
+Each component may retain memory and may fit more than one order.
+The input to a later laboratory can depend on earlier actions. It is the
+permutation itself that is chosen in advance.
+
+We use the full trace norm $\one{X}=\tr\sqrt{X^\dagger X}$ and its
+dual operator norm $\op{X}$. We write
+$\dist_1(\rho,\mix)=\min_{\sigma\in\mix}\one{\rho-\sigma}$.
+The relative interior $\ri\mix$ is taken in the affine hull in the
+chosen model, classical or quantum.
+
+\subsection{Exchangeability keeps the laboratories in different trials separate}
+
+\begin{assumption}[Exchangeable sequence]\label{as:cbs}
+For this question alone there are $mn$ distinct parties $(a,i)$,
+one per visit. We use the representation of Costa, Barrett and Shrapnel
+\cite[Def.~1, Cor.~9, Eq.~(37)]{CBS}. After normalization,
+\begin{equation}\label{eq:law}
+ R_n=\int \sigma^{\otimes n}\,d\mu(\sigma)\qquad(n\ge1)
+\end{equation}
+with one probability law on one-trial processes for the entire sequence.
+\end{assumption}
+
+Each trial has its own parties even when names of laboratories repeat.
+In this model the sequence is symmetric and consistent under inserting
+arbitrary local channels on discarded trials. The representation is
+unique for the sequence. A finite member alone need not determine it.
+
+\begin{definition}[Three classes on separate parties]\label{df:classes}
+A static mixture is in the hull of total orders of all the parties,
+including interleaved orders. A recursively causally separable process
+(CS) is a mixture of branches, each with a specified party first.
+That party's outcome probabilities are independent of later choices,
+and each outcome of every local instrument leaves a recursively CS
+conditional process on the remaining parties. The empty process is
+the scalar one. A process is extensibly causally separable (ECS) if
+it remains recursively CS upon adjoining any finite joint state to
+the parties' inputs.
+\end{definition}
+
+We use the Oreshkov--Giarmatzi conventions
+\cite[Def.~III.3]{OG}, as distinguished in
+\cite[Defs.~3--5 and Appendix D]{WAB}. At two parties all three
+classes coincide. Indeed a first-party branch has a one-party
+conditional process and obeys the corresponding two-party order.
+Conversely an ancillary input state preserves every fixed order by
+\eqref{eq:comb}. For larger systems the choice of the next party in a
+recursive branch may depend on earlier actions.
+
+\subsection{The correlation score under joint control}
+
+\begin{definition}[Cost, rate candidate and saving]\label{df:cost}
+We write $S$ for von Neumann entropy, or $H$ for its classical restriction,
+and $D_{\rm rel}$ for relative entropy in bits. Define
+\begin{align}
+ M_n(\rho)&=\min_{\Om\in\mathcal A_n(\rho)}
+ D_{\rm rel}(\Om\Vert\rho^{\otimes n})
+ = nS(\rho)-\max_{\Om\in\mathcal A_n(\rho)} S(\Om).\label{eq:cost}
+\end{align}
+The cost is $+\infty$ if no extension exists. For $\rho\in\mix$ set
+\begin{align}
+ \en(\rho)&=\max\left\{\sum_\pi\lambda_\pi S(R_\pi):
+   R_\pi\in\mix_\pi,\ \lambda_\pi\ge0,\ 
+   \sum_\pi\lambda_\pi=1,\ \sum_\pi\lambda_\pi R_\pi=\rho\right\},\label{eq:roof}\\
+ C(\rho)&=S(\rho)-\en(\rho),\qquad
+ \Delta_n(\rho)=nC(\rho)-M_n(\rho).\label{eq:saving}
+\end{align}
+We denote the restricted cost with $\Om\in\mix^{[n]}$ by
+$M_n^{\rm ord}(\rho)$.
+\end{definition}
+
+\begin{lemma}[Meaning of the score]\label{lm:cost}
+The identity in \eqref{eq:cost} holds also for singular $\rho$. All feasible
+extrema above are attained. The quantity $C$ is the least Holevo information
+of a classical order label and vanishes exactly on $\ord$.
+\end{lemma}
+\begin{proof}
+A projection onto the kernel of a one-site marginal has zero expectation.
+For a positive joint state this puts its range in the kernel of the
+projection, since the squared Hilbert--Schmidt norm of the projection
+times the square root of the state is zero. Applying this at each site
+gives $\operatorname{supp}\Om\subseteq(\operatorname{supp}\rho)^{\otimes n}$.
+The logarithm of the product on that support is the sum of the local
+logarithms. Taking the trace proves the identity.
+
+The sets are compact by positivity, fixed trace and closed linear
+constraints, with a finite simplex for the labels. Entropy is continuous.
+For the state $\sum_\pi\lambda_\pi\proj{\pi}\otimes R_\pi$, the mutual
+information between label and site equals $S(\rho)-\sum_\pi\lambda_\pi
+S(R_\pi)$. Grouping repeated labels increases the average entropy by
+concavity. Equality with zero information requires every positive-weight
+component to equal $\rho$, by strict concavity. A single order suffices
+in the converse direction.
+\end{proof}
+
+The score in \eqref{eq:cost} charges correlations of the normalized
+operator. The reference product need not be a valid grouped process.
+In particular, the score does not involve a maximization over experimental
+instruments. We will use measurements of the state as mathematical
+tools to bound its entropy.
+
+\begin{lemma}[Classical reduction]\label{lm:diagonal}
+Let $\rho$ be diagonal. Dephasing every port in its specified basis
+maps each quantum extension of $\rho$ to a diagonal extension of $\rho$
+without decreasing entropy. This holds under joint control and for
+mixtures of aggregate orders. In each model a quantum extension exists
+if and only if a diagonal one exists. Thus within each model the
+quantum and classical sets of attainable diagonal marginals agree.
+Each of $M_n$, $M_n^{\rm ord}$ and, on its domain, $C$ has the same
+value in the quantum and classical descriptions.
+\end{lemma}
+\begin{proof}
+Dephase each port in its specified basis. The map is self-adjoint for
+the trace pairing and maps Choi matrices of channels to Choi matrices
+of channels. It preserves \eqref{eq:comb}, commutes with reduction and
+fixes the marginal. As a mixture of unitary conjugations it cannot lower
+entropy. Apply it also to each component of \eqref{eq:roof}. Conversely
+diagonal classical candidates are quantum candidates.
+\end{proof}
+The extension sets themselves can differ. Consider one laboratory
+with only a qubit input. At $n=2$ a Bell state on its two sites is a
+quantum extension of $I/2$, also in the ordered model, but it is not
+diagonal. Dephasing sends it to a feasible diagonal extension.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Notation for a fixed choice of laboratory spaces.}\label{tab:notation}
+\begin{tabular}{@{}P{.23\linewidth}P{.49\linewidth}P{.21\linewidth}@{}}
+\toprule
+Symbol & Meaning & Definition\\
+\midrule
+$m,n,D,d_O$ & Laboratories, uses, site dimension, output dimension & \As{as:finite} and text\\
+$W,\rho,P$ & Process, normalized state, classical record & \Def{df:process}\\
+$\mathcal S_n,b_n,L_n$ & Schedules, permutable window, longest reversal & \Def{df:schedules}\\
+$\Om,\mathcal A_n,\Ext_n$ & Joint state, feasible extensions, possible marginals & \Def{df:extension}\\
+$\mix_\pi,\ord,\mix$ & One order, union, convex hull & \Def{df:K}\\
+$\mix^{[n]}$ & Hull on the grouped spaces & \Def{df:K}\\
+$R_n,\mu$ & Separate-party process and its mixing law & \As{as:cbs}\\
+CS, ECS & Recursive and extensible causal separability & \Def{df:classes}\\
+$\en,C$ & Maximum conditional entropy, least label information & \eqref{eq:roof}--\eqref{eq:saving}\\
+$M_n,M_n^{\rm ord},\Delta_n$ & Minimum cost, restricted cost, saving & \Def{df:cost}\\
+$h_2(q),h(r)$ & Entropy of a bit of probability $q$, or a sign of mean $r$ & \Def{df:examples}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Three test families}
+
+\begin{definition}[Binary records]\label{df:examples}
+Let $h_2(q)=-q\logb q-(1-q)\logb(1-q)$, with $0\logb0=0$, and let
+$h(r)=h_2((1+r)/2)$. Three laboratories $A,B,C$ receive signs $i,j,k$
+and send signs $z,b,c$, respectively. Write $X=bk$, $Y=cj$.
+For $0<d<a\le1/2$, define $s(+)=a$, $s(-)=d$ and
+\begin{equation}\label{eq:P}
+ P_{a,d}(i,j,k,z,b,c)=2^{-6}\bigl(1+s(z)X+s(-z)Y\bigr).
+\end{equation}
+\end{definition}
+
+\begin{definition}[Two switch conventions]\label{df:switch}
+The target is a qubit. Laboratories $A,B$ have qubit ports and a
+last laboratory receives target $F$ and control $L$ with trivial output.
+Write $\ket{\Phi}=(\ket{00}+\ket{11})/\sqrt2$ and
+\begin{align*}
+ u&=\ket{0}_{A_I}\ket{\Phi}_{A_OB_I}\ket{\Phi}_{B_OF}\ket{0}_L,\\
+ v&=\ket{0}_{B_I}\ket{\Phi}_{B_OA_I}\ket{\Phi}_{A_OF}\ket{1}_L .
+\end{align*}
+Here $A_I=I_A$, $A_O=O_A$ and likewise for $B$. With an internal
+control define
+\begin{equation}\label{eq:switch}
+ \rho(p,\gamma)=p\proj{u}+(1-p)\proj{v}
+       +\gamma\ket{u}\bra{v}+\bar\gamma\ket{v}\bra{u},
+ \quad 0\le p\le1,\quad |\gamma|^2\le p(1-p).
+\end{equation}
+With an upstream laboratory $P$ of trivial input, use $p=1/2$ and
+append $\ket{0}_{P_C},\ket{1}_{P_C}$ to the respective vectors,
+where $P_C$ is its control output. If $P$ also supplies the target via
+$P_T$, replace each initial $\ket{0}$ by a Bell pair with $P_T$.
+The off-diagonal coefficient is $\gamma$ in each convention.
+\end{definition}
+
+\begin{definition}[Pauli family]\label{df:pauli}
+In port order $A_I,A_O,B_I,B_O$ use Pauli strings
+\begin{equation}\label{eq:ocb}
+ U=IZZI,\qquad V=ZIXZ,\qquad
+ \rho_t=\frac{\id+t(U+V)}{16},\qquad |t|\le1/\sqrt2.
+\end{equation}
+Here $I,X,Y,Z$ in a string denote the identity and the three Pauli matrices.
+The positive half is the white-noise line through the process in
+\cite[Eq.~(7)]{OCB}.
+\end{definition}

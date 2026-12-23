@@ -1,0 +1,32 @@
+{
+  "process": {
+    "compiler": "pdflatex"
+  },
+  "sources": [
+    {
+      "filename": "main.tex",
+      "usage": "toplevel"
+    },
+    {
+      "filename": "anc/check_quantum.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/check_schedules.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/qubits.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/switch.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/votes.py",
+      "usage": "ignore"
+    }
+  ],
+  "texlive_version": "2025"
+}

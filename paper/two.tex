@@ -1,0 +1,147 @@
+\section{Two laboratories admit a dimension-free distance bound}\label{sec:two}
+
+With just two laboratories, any term containing both outputs is
+forbidden. This applies also when the outputs occur on different sites.
+That extra vanishing gives a direct way to sum a separating witness
+over sites. We prove the upper bound by positivity and the lower bound
+by giving one active site a visible flag.
+
+\subsection{Positive completions of a witness}
+
+Call the order $A$ before $B$ forward, denoted by $+$, and the reverse
+order $-$. In addition to arbitrary input-only terms, a valid state
+can contain terms with $A$ output and $B$ input but no $B$ output, or
+the reversed terms. Only the former directed terms occur in a forward
+state. This is \Lm{lm:support} with $m=2$.
+
+\begin{lemma}[Positive completions]\label{lm:completion}
+Let $H$ be any Hermitian contraction and let
+\[
+ w=\tfrac12\bigl(H-\min_{\sigma\in\mix}\tr(H\sigma)\id\bigr).
+\]
+There are Hermitian $T,X,Y$ with $0\le T\le\id$ input-only,
+$X$ supported on terms with $A$ output alone among outputs, and
+$Y$ on terms with $B$ output alone among outputs, such that
+\[
+ T+X\ge0,\qquad T+Y\ge0,\qquad
+ \tr(\rho w)=\tr\bigl(\rho(T+X+Y)\bigr)
+\]
+for every valid $\rho$.
+\end{lemma}
+\begin{proof}
+Let $V_+$ be the real span of the terms permitted by the forward order,
+including identity, and let $\Pi_+$ be orthogonal projection onto it.
+The projection of the positive cone is closed. Indeed, the trace of
+each positive preimage equals the trace of its projection. For a
+convergent sequence of projections the positive preimages are thus
+bounded and have a convergent subsequence. In $V_+$ the dual of this
+projected cone is the positive cone intersected with $V_+$, by
+self-duality of the full positive cone. That intersection is the cone
+over $\mix_+$ by \Lm{lm:support}.
+
+The witness $w$ is nonnegative on $\mix_+$, so bipolarity gives a
+positive operator whose projection equals $\Pi_+w$. Trace out and
+replace $B$'s output by the maximally mixed state. This positive map
+preserves every forward coefficient. The result has the form $T+X$,
+where $T$ is the projection of $w$ onto the input-only terms. The same
+construction for the reverse order gives $T+Y$ with exactly the same
+$T$. Removing the remaining output proves $T\ge0$. Projection onto
+the input-only terms is a unital positive map and $\op{w}\le1$, giving
+$T\le\id$. Every valid term now agrees with $w$ in the sum $T+X+Y$.
+\end{proof}
+
+The completions allow extra terms local to the sending laboratory.
+Requiring the projections $\Pi_\pm w$ themselves to be positive would
+impose an unnecessary restriction.
+
+\begin{theorem}[Pair bound]\label{th:pair}
+Under Assumptions~\ref{as:finite} and \ref{as:joint} with $m=2$, every
+$\rho\in\Ext_n$ obeys $\dist_1(\rho,\mix)\le2/n$.
+\end{theorem}
+\begin{proof}
+Use the completions on any extension, with brackets denoting its
+expectation. For $S\subseteq\{1,\ldots,n\}$ define
+\[
+ p_S=\left\langle\prod_{i\in S}T_i
+                 \prod_{i\notin S}(\id-T_i)\right\rangle.
+\]
+The $p_S$ form a probability distribution. For $i\in S$, let $x_{S,i}$
+and $y_{S,i}$ denote this expression with $T_i$ replaced by $X_i$ and
+$Y_i$ respectively. Replace two distinct factors $T_i,T_j$ in $S$
+by $T_i+X_i,T_j+Y_j$. The resulting product is positive, since its
+factors act on different sites. The crossed term has both outputs,
+even with all other input-only factors present, so it has expectation
+zero. Consequently
+\[
+ p_S+x_{S,i}+y_{S,j}\ge0\qquad(i\ne j,\ i,j\in S).
+\]
+For $|S|\ge2$ sum over ordered distinct pairs and divide by $|S|-1$.
+This gives
+\[
+ |S|p_S+\sum_{i\in S}(x_{S,i}+y_{S,i})\ge0.
+\]
+For a singleton, the two one-factor replacements separately give a
+lower bound $-p_S$ for the same expression. The empty set contributes
+zero.
+
+Sum over $S$. For each marked site every unmarked factor sums to the
+identity, so the left side becomes $n\tr(\rho w)$. The total lower
+bound is at least $-1$. Hence
+$\min_{\sigma\in\mix}\tr(H\sigma)-\tr(H\rho)\le2/n$.
+Taking the supremum over Hermitian contractions gives the distance
+by convex separation in the trace norm.
+\end{proof}
+
+\subsection{Only one active site is needed}
+
+\begin{proposition}[Flagged lower bound]\label{pr:flag}
+With the four qubit ports of \Def{df:pauli} and one extra input bit
+at $A$, for every $n$ there is $\rho^{(n)}\in\Ext_n$ with
+\[
+ \dist_1(\rho^{(n)},\mix)\ge
+ \frac{\sqrt2-1}{(1+\sqrt2)n}.
+\]
+\end{proposition}
+\begin{proof}
+The operators $U,V$ anticommute and square to identity, so
+$\op{U+V}=\sqrt2$. Their individual support types are valid. Choose
+one site uniformly. At that site put $\rho_{1/\sqrt2}$ and flag one,
+and at every other site put $\id/16$ and flag zero. In a fixed
+branch, all nonidentity output factors come from a single active term.
+Adding input-only flag factors cannot remove an input-only laboratory.
+The grouped support test therefore holds, and permutation averaging
+gives equal marginals.
+
+Test a marginal with
+$H=\proj{1}_{\rm flag}\otimes(\id-U-V)$. On each fixed order the
+opposite directed coefficient vanishes even when multiplied by the flag
+projection. The remaining $\id-U$ or $\id-V$ is positive. Thus $H$
+is nonnegative in expectation on $\mix$. Its expectation on the example
+is $(1-\sqrt2)/n$ and its norm is $1+\sqrt2$. Trace-norm duality proves
+the bound.
+\end{proof}
+
+In particular there is no universal finite level at which the extension
+test becomes exact in these spaces. The marginal in the construction varies
+with $n$. A fixed marginal outside $\mix$ fails at some finite level.
+
+\begin{proposition}[Two classical laboratories]\label{pr:classpair}
+Every classical process on two laboratories is a mixture of fixed
+orders. At every length its saving is at most one bit.
+\end{proposition}
+\noindent Oreshkov, Costa and Brukner proved the first assertion
+\cite[arXiv v3, p.~5 and Appendix~F, Eqs.~(30)--(33)]{OCB}.
+We derive the one-bit bound here.
+\begin{proof}
+Allow each alphabet to be a vector alphabet. Write $i,j$ for inputs
+and $x,y$ for outputs. Since there are no mixed output terms,
+$W(i,j\mid x,y)=f_{ij}(x)+g_{ij}(y)$. For each $i,j$ subtract
+$\min_x f_{ij}(x)$ from $f_{ij}$ and add it to $g_{ij}$. Positivity
+of $W$ makes both new functions nonnegative. Absence of terms with
+$A$ output and no $B$ input gives $\sum_j f_{ij}(x)$ independent of
+$x$. Similarly $\sum_i g_{ij}(y)$ is independent of $y$. The total
+masses are constant and sum to one. Normalize each nonzero part.
+They satisfy the two sequential rules. This proves the decomposition
+also for any grouped process. The one-bit bound follows by conditioning
+on its binary order label as in \Lm{lm:benchmark} below.
+\end{proof}

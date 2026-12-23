@@ -1,0 +1,129 @@
+\section{Main results}\label{sec:results}
+
+All statements concern fixed finite spaces (\As{as:finite}).
+Unless we specify exchangeability, we require the common marginal of
+\As{as:marg}. Every distance uses the full trace norm.
+
+\begin{mainthm}[One classical bit per laboratory]\label{th:A}
+Under \As{as:visits}, suppose the schedules include all independent
+cyclic rotations and every laboratory can retain a bit. At every
+length the set of extensions is exactly $\mathcal A_n(\rho)$ of
+\As{as:joint}, even if the sequential tests allow larger quantum
+memories. In particular,
+\begin{equation}\label{eq:A}
+ \bigcap_{n\ge1}\Ext_n=\mix,\qquad
+ \sup_{\rho\in\Ext_n}\dist_1(\rho,\mix)\le A_0/\sqrt n .
+\end{equation}
+Here $A_0$ depends only on the spaces and a fixed basis. For $m\ge3$
+the worst-case scale $n^{-1/2}$ is sharp on suitable fixed binary
+spaces. For $m=2$ the bound improves to $2/n$ and the quantum
+worst-case scale is $\Theta(1/n)$ on suitable fixed spaces. Two
+classical laboratories have $\Ext_n=\mix$ at every length.
+
+With no register, or with synchronized lists and arbitrary sequential
+memory, every process admits independent repetition.
+\end{mainthm}
+\begin{proof}[Proof locations]
+\Th{th:span} identifies the tests. \Prop{pr:infinite} gives the
+intersection. \Th{th:finite}, \Th{th:pair}, \Prop{pr:flag},
+\Prop{pr:classpair} and \Prop{pr:perfect} prove the bounds and sharpness.
+Propositions~\ref{pr:memoryless} and \ref{pr:sync} give the exceptions.
+\end{proof}
+
+\begin{mainthm}[Restricted schedules]\label{th:schedules}
+Under \As{as:visits} with at least one bit per laboratory, use the
+parameters of \Def{df:schedules}.
+\begin{enumerate}[label=(\roman*)]
+\item Under independent displacement limits, the distance
+bound in \eqref{eq:A} holds with $b_n$ in place of $n$, and the two-laboratory bound
+becomes $2/b_n$. The worst-case scales are $b_n^{-1/2}$ for $m\ge3$
+and $b_n^{-1}$ for $m=2$ on suitable fixed spaces.
+\item For one prescribed pair at two laboratories, the distance is
+at most $2/L_n$. On fixed quantum spaces it can reach at least
+$1/[7(1+\sqrt2)L_n]$.
+\end{enumerate}
+In each case an unbounded parameter forces the set of indefinitely
+reusable marginals to equal $\mix$. For a bounded parameter there
+are fixed spaces and one marginal outside $\mix$ that works at every
+length, even with unrestricted sequential memory.
+\end{mainthm}
+\begin{proof}[Proof locations]
+\Th{th:window} and \Th{th:prescribed} give the two bounds.
+Corollary~\ref{co:schedule} takes the all-length limit.
+\end{proof}
+
+\begin{mainthm}[Exchangeability and causal separability]\label{th:cbs}
+Under \As{as:cbs}, choose any one class of \Def{df:classes}.
+Membership of $R_n$ at unboundedly many lengths is equivalent to
+membership of $\mu$-almost every one-trial component in the corresponding
+class. It then holds at all lengths. Membership through a fixed cutoff
+$N\ge2$ need not even give a representation of $R_N$ by powers of
+members of the class.
+\end{mainthm}
+\begin{proof}[Proof locations]
+\Lm{lm:mass} applies the product estimates of \Prop{pr:staticbound}
+and \Th{th:recursive}. \Prop{pr:ancilla} handles ancillary inputs,
+\Prop{pr:converse} gives sufficiency, and Propositions~\ref{pr:twoCBS}
+and \ref{pr:cutoff} give counterexamples.
+\end{proof}
+
+\begin{mainthm}[Quantum switch]\label{th:D}
+In \Def{df:switch}, under joint control or the bit tests of
+\Th{th:A}, a nonzero internal coherence $\gamma$ precludes a
+two-use extension. At $\gamma=0$ the internal cost is $(n-1)h_2(p)$.
+With an upstream control output no two-use extension exists for any
+allowed $\gamma$. Even one inversion of the visits at $A,B$ suffices
+for both impossibilities under \As{as:visits} with a bit.
+\end{mainthm}
+\begin{proof}[Proof locations]
+\Th{th:strings} and \Prop{pr:upstream} handle joint control.
+\Prop{pr:invertswitch} needs only one pair of opposite visits.
+\end{proof}
+
+\begin{mainthm}[Correlation rate]\label{th:rate}
+Under \As{as:joint} or the bit tests of \Th{th:A}, every $\rho\in\mix$ satisfies
+\begin{equation}\label{eq:B}
+ \lim_{n\to\infty}\frac{M_n(\rho)}n
+ =\lim_{n\to\infty}\frac{M_n^{\rm ord}(\rho)}n=C(\rho).
+\end{equation}
+For $\rho\in\ri\mix$ there is a finite $B_\rho$ such that
+$0\le\Delta_n(\rho)\le B_\rho\sqrt n$. This scale is attained for
+$m\ge3$. For two laboratories the interior saving is bounded.
+In the classical model every fixed $\rho\in\mix$, including a boundary
+point, satisfies $\Delta_n=O_\rho(\sqrt n\log(n+1))$.
+\end{mainthm}
+
+\begin{proof}[Proof locations]
+\Lm{lm:benchmark} handles aggregate orders. \Th{th:entropy} proves the
+general rate and interior bound. \Th{th:binary} sharpens the latter for
+two laboratories. \Prop{pr:boundary} gives the classical upper bound.
+The examples in Appendix~\ref{sec:opt} attain both growing scales.
+\end{proof}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Constants used across proofs. Bounds are for the full trace norm.
+A local $c>0$ in an exponential estimate may decrease between displays.}
+\label{tab:constants}
+\begin{tabular}{@{}P{.18\linewidth}P{.305\linewidth}P{.24\linewidth}P{.18\linewidth}@{}}
+\toprule
+Constant & Role & Fixed in & Depends on\\
+\midrule
+$N,L_0$ & Settings and reconstruction bound & \Def{df:basis} & Spaces and bases\\
+$T_{\rm emp},Q_0$ & Empirical and conditional error & Lemmas~\ref{lm:center}, \ref{lm:predict} & Settings, supports\\
+$R_0$ & Positivity correction & \Lm{lm:repair} & $D,L_0$\\
+$A_0,A_1$ & One-site and block errors & \Th{th:finite}, \Th{th:block} & Spaces and bases\\
+$K_\rho,B_\rho$ & Entropy slope and saving & \Lm{lm:score}, \Th{th:entropy} & Spaces and $\rho$\\
+$2$ & Numerator for a pair & \Th{th:pair} & Universal\\
+$a,d$ & Binary contrasts & \Def{df:examples}, \Th{th:expansion} & Chosen process\\
+$t$ & Pauli amplitude & \Def{df:pauli}, \Th{th:min} & Chosen process\\
+$4/7$ & Pauli example & \Prop{pr:inversion} & Fixed choice\\
+$\delta$ & Product test strength & \Lm{lm:tree} & Witness and parties\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The intersection in \Th{th:A} concerns the one-use marginal.
+Appendix~\ref{sec:blocks} separately bounds the error for a uniformly
+sampled ordered block of $k$ distinct labels by $A_1 k/\sqrt n$.
+The distinction matters even for two selected labels.

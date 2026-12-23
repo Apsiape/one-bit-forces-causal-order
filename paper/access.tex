@@ -1,0 +1,190 @@
+\section{One bit imposes every sequential normalization constraint}\label{sec:access}
+
+We first fix all the lists. \Lm{lm:sign} builds a deterministic
+strategy for a single basis direction. \Th{th:row} shows that these
+strategies impose every equation obtained with quantum memory.
+\Th{th:span} then varies the lists. The final example shows what is
+lost if either of two laboratories has no memory. For independent copies
+the same last-visit rule and signed combs appear in
+\cite[Theorem~3, Sec.~7, pp.~9--10]{Tao}. We realize the combs with a
+single classical bit and test coefficients of an arbitrary correlated
+operator.
+
+\subsection{A bit measures a product of signs}
+
+\begin{definition}[Last active visit]\label{df:last}
+Fix a tuple of visit orders. Factor a product basis term of
+\Def{df:basis} at each laboratory into its visit factors in local
+order. A visit is active if its factor differs from identity.
+A laboratory is active if it has any active visit. A nonconstant
+term is \emph{forbidden for these lists} if at each active laboratory
+the last active visit has a nonidentity output factor.
+\end{definition}
+
+\begin{lemma}[One-bit strategy]\label{lm:sign}
+At one active laboratory write the local term as
+$B=B^{[1]}\otimes\cdots\otimes B^{[n]}$ in visit order. If its last
+active visit $\ell$ has a nonidentity output factor, each of
+$\id+\alpha B$, $\alpha=\pm1$, is a scaled deterministic strategy
+with one classical bit.
+\end{lemma}
+\begin{proof}
+Use the signs $+1,-1$ as bit values and initialize $r=+1$.
+Write $d$ for the laboratory's output dimension. Before visit $\ell$
+use the two completely positive maps with Choi matrices
+\[
+ J_{j,s}=\frac{\id+s B^{[j]}}{2d},\qquad s=\pm1,
+ \qquad r\longleftarrow rs .
+\]
+Both matrices are positive by the norm bound and their sum is the
+depolarizing channel. Acting on the register by this update makes
+one deterministic channel. There is no need to retain the outcome
+separately. At visit $\ell$ use
+\[
+ J_\ell(r)=\frac{\id+\alpha r B^{[\ell]}}{d}.
+\]
+This is positive and trace preserving because the output partial
+trace of $B^{[\ell]}$ vanishes. Depolarize later visits.
+
+In the sum over histories in \Fig{fig:bit} the part independent of $r$ contributes
+identity after scaling. For the other part the product of previous
+signs weights the history. Each earlier visit contributes
+$\sum_s s d J_{j,s}=B^{[j]}$. The final factor is
+$\alpha B^{[\ell]}$, as required. This calculation includes
+$\ell=1$ and identity factors at intermediate visits.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\node[box] (a) at (0,0) {start\\$r=+1$};
+\node[greenbox] (b) at (3.25,0) {test $B^{[1]}$\\$r\gets rs_1$};
+\node[greenbox] (c) at (7.4,0) {test $B^{[\ell-1]}$\\$r\gets rs_{\ell-1}$};
+\node[box] (d) at (12,0) {last channel\\$\id+\alpha rB^{[\ell]}$};
+\draw[arr] (a)--(b);
+\draw[arr] (b)--node[above]{one bit}node[below]{$\cdots$}(c);
+\draw[arr] (c)--node[above]{$r$}(d);
+\foreach \nodeletter in {b,c,d}{
+ \draw[arr,teal] ([yshift=7mm]\nodeletter.north)--(\nodeletter.north);
+ \draw[arr,teal] (\nodeletter.south)--([yshift=-7mm]\nodeletter.south);
+}
+\end{tikzpicture}
+\caption{At one laboratory the vertical arrows are the current input
+and output. Only the sign travels horizontally. The choice of $\alpha$
+is fixed before the run.}\label{fig:bit}
+\end{figure}
+
+\begin{theorem}[Normalization for prescribed lists]\label{th:row}
+For a fixed tuple in \As{as:visits}, a state normalizes all one-bit
+strategies exactly when its expectations of the terms in
+\Def{df:last} vanish. This is also necessary and sufficient with
+arbitrary sequential memory.
+\end{theorem}
+\begin{proof}
+For a forbidden term use \Lm{lm:sign} independently at its active
+laboratories and identity elsewhere. Multiply \eqref{eq:test}
+by the product of the independently chosen $\alpha_a$ and average
+uniformly over the signs. The constant on the right gives zero.
+On the left the only surviving term is the specified expectation.
+
+Conversely, let $C^{(j)}$ be the scaled deterministic Choi matrix of
+the first $j$ steps with outgoing memory traced out. Trace preservation
+at step $j$ gives the comb recursion
+\[
+ \Tr_{O_j} C^{(j)}
+   =d_{O_j}\id_{I_j}\otimes C^{(j-1)},\qquad C^{(0)}=1.
+\]
+Indeed tracing that output and the outgoing memory amounts to tracing
+the incoming memory and inserting the input identity. Scaling supplies
+$d_{O_j}$. The identity coefficient is one. In a local coefficient
+calculation remove trailing inactive visits by this recursion. If the
+last active visit has input only, the next trace pairs the traceless
+input factor with identity, giving zero. Thus all nonconstant terms in
+the product of deterministic strategies are forbidden for the lists.
+Their expectations vanish by hypothesis, leaving one.
+\end{proof}
+
+\begin{corollary}[Noisy classical links]\label{co:noisy}
+The same necessity holds if every intervening link independently
+flips the sign with known probability $p_j\ne1/2$.
+\end{corollary}
+\begin{proof}
+At one laboratory the signed term in \Lm{lm:sign} acquires the
+factor $\prod_{j<\ell}(1-2p_j)$. The sign average in \Th{th:row}
+multiplies the target by the product of these nonzero factors over
+laboratories. Exact vanishing is preserved.
+\end{proof}
+
+These factors can decay exponentially in the number of visits.
+Recovering a coefficient from inexact totals can therefore amplify
+measurement error.
+
+\subsection{Independent rotations recover joint normalization}
+
+\begin{theorem}[Equality of the feasible sets]\label{th:span}
+Under Assumptions~\ref{as:finite} and \ref{as:visits}, if the allowed
+tuples include all independent rotations, a state passes the one-bit
+tests if and only if it is valid under \As{as:joint}.
+\end{theorem}
+\begin{proof}
+Consider any grouped forbidden term of \Def{df:basis}. Each active
+laboratory has some visit with a nonidentity output. Rotate that
+laboratory's list to put the chosen visit last. The same global state
+must pass this tuple. \Th{th:row} kills the coefficient. Applying
+\Lm{lm:support} proves grouped validity.
+
+Conversely any deterministic strategy with private memory defines
+a joint channel upon initializing and tracing its register. Hence it
+passes the joint test. Equivalently, every term forbidden for a tuple
+is grouped forbidden. The proof holds before imposing marginal
+equations, so intersecting with \As{as:marg} gives the claimed equality
+of extension sets.
+\end{proof}
+
+All optimizations over these sets therefore have the same value.
+Together with \Prop{pr:infinite} this proves the qualitative part of
+\Th{th:A}. A joint channel that transmits an arbitrary quantum input
+to a later visit need not itself have a one-bit implementation.
+
+\begin{proposition}[Memoryless visits]\label{pr:memoryless}
+If each register has one state, every valid $\rho$ admits
+$\rho^{\otimes n}$ for every schedule and every $n$.
+\end{proposition}
+\begin{proof}
+The local strategies factor into channels on individual visits.
+Reorder the tensor factors by trials. The normalization is a product
+of $n$ ones, and each reduction is $\rho$.
+\end{proof}
+
+\begin{proposition}[One inversion on the Pauli line]\label{pr:inversion}
+Write $S_{\rm P}=U+V$ for the Pauli sum in \Def{df:pauli}. The
+full-rank process $\rho_{4/7}$ lies outside $\mix$. If either
+laboratory is memoryless, its independent powers work even under
+joint control at the other laboratory. If both have a bit, a single
+allowed pair of opposite visits precludes every extension with this
+marginal.
+\end{proposition}
+\begin{proof}
+The two terms anticommute, so $S_{\rm P}^2=2\id$. Positivity is
+strict and validity follows from \Lm{lm:support}. Either order
+excludes one term, giving $|\langle S_{\rm P}\rangle|\le1$ on $\mix$,
+whereas $\langle S_{\rm P}\rangle=8/7$ here.
+
+If $B$ is memoryless, every product term containing $U$ vanishes
+against the channel at its $B$ input-only visit. The other nonconstant
+products contain only $V$ and identities, leaving $A$ input-only.
+For memoryless $A$ interchange $U,V$ and the laboratories.
+
+Number the reversed labels so $A$ visits $2,1$ and $B$ visits $1,2$.
+The term $U_1V_2$ is forbidden for these lists. On the independent
+product the two local strategies of \Lm{lm:sign} with both settings
+positive give total probability $1+(4/7)^2=65/49$. The single-laboratory
+terms vanish by Pauli orthogonality on the individual factors. More
+generally, \Th{th:row} requires $\langle U_1V_2\rangle=0$ on any
+candidate. Positivity on distinct trials then implies
+\[
+ 0\le\langle(\id-U_1)(\id-V_2)\rangle
+    =1-4/7-4/7=-1/7,
+\]
+a contradiction. All omitted visits carry identities.
+\end{proof}

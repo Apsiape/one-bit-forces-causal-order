@@ -1,0 +1,183 @@
+\section{Correlation per use converges to order information}\label{sec:rate}
+
+The entropy proof needs both halves of the sample. Measuring one half
+and charging its full outcome entropy would cost a linear number of bits.
+\Lm{lm:splitent} uses the two measurements only through their count
+labels. \Lm{lm:score} supplies an affine entropy bound at an interior
+marginal. At the boundary we use compactness instead.
+
+\subsection{The static benchmark}
+
+\begin{lemma}[Conditioning on the order]\label{lm:benchmark}
+For $\rho\in\mix$ and all $n$,
+\begin{equation}\label{eq:bench}
+ n\en(\rho)\le
+ \max_{\Om\in\mathcal A_n(\rho)\cap\mix^{[n]}} S(\Om)
+ \le n\en(\rho)+\logb(m!).
+\end{equation}
+Consequently $0\le M_n\le M_n^{\rm ord}\le nC$ and
+$0\le nC-M_n^{\rm ord}\le\logb(m!)$.
+\end{lemma}
+\begin{proof}
+Use the maximizing ensemble of \eqref{eq:roof} in \eqref{eq:static}.
+Concavity of entropy gives the lower bound. Conversely group any
+ordered mixture by its permutation. Entropy of a mixture is bounded by
+the average component entropy plus the Shannon entropy of the label.
+In each branch, subadditivity bounds the joint entropy by the sum of
+the $n$ marginal entropies. At each site these marginals have the
+branch orders by \Lm{lm:support}, and their mean is $\rho$. Their
+weighted entropies therefore sum to at most $\en(\rho)$ per site.
+The label takes at most $m!$ values. The cost assertions follow from
+\eqref{eq:cost} and subadditivity.
+\end{proof}
+
+To save more than $\logb(m!)$ bits, the joint process must lie outside
+the hull of aggregate orders. Three laboratories can do this with
+classical control. For two laboratories a nonseparable joint process
+can still improve on both orders at a fixed length, even when the
+saving is below one bit.
+
+\subsection{Entropy across a split}
+
+\begin{lemma}[Two conditional entropies]\label{lm:splitent}
+Let $\Om_{AB}$ be a bipartite state and let $X,Y$ be classical labels
+obtained by measurements on $A,B$ respectively. Write $S(A\mid Y)$
+for the average entropy of the conditional states of the unmeasured
+system $A$, and similarly for $B$. Then
+\begin{equation}\label{eq:splitent}
+ S(AB)\le S(A\mid Y)+S(B\mid X)+\min\{H(X),H(Y)\}.
+\end{equation}
+If $A$ has $a$ sites and their conditional marginals have arithmetic
+mean $\tau_y$, then $S(A\mid Y)\le a\,\E S(\tau_Y)$.
+\end{lemma}
+\begin{proof}
+Data processing gives $I(A:B)\ge I(A:Y)$ and $I(A:B)\ge I(B:X)$.
+Subtracting $S(A\mid Y)+S(B\mid X)$ from $S(AB)$ leaves
+\[
+ I(A:Y)+I(B:X)-I(A:B)
+ \le\min\{I(A:Y),I(B:X)\}.
+\]
+The information with a classical label is at most its Shannon entropy,
+which proves \eqref{eq:splitent}. Conditional subadditivity followed
+by concavity across the $a$ sites gives the second bound.
+\end{proof}
+
+In this inequality the conditional states on opposite sides belong to
+separate measurement experiments. It is enough to evaluate both on the
+same original state. In \Sec{sec:sample} the $N$ counts take at most
+$(n+1)^N$ possible values. Thus the last term in \eqref{eq:splitent}
+is at most $N\logb(n+1)$, even when most individual signs are noisy.
+
+\begin{lemma}[Regularity of the envelope]\label{lm:regular}
+The function $\en$ is concave and upper semicontinuous on $\mix$.
+For every $\rho\in\ri\mix$ there is a Hermitian $L$ such that
+\[
+ \tr(LT)\ge\en(T)\quad(T\in\mix),\qquad
+ \tr(L\rho)=\en(\rho).
+\]
+\end{lemma}
+\begin{proof}
+Mix two optimal decompositions and combine like orders. Concavity of
+entropy shows that this combination can only increase the objective.
+For a convergent sequence of barycenters, take a subsequence realizing
+the upper limit of the objectives. Compactness gives a further
+convergent subsequence of the weights and components. Its limit is
+feasible at the limiting barycenter and achieves that upper limit.
+A finite concave function admits a supporting affine majorant at a
+relative interior point by separation of its hypograph in its affine
+hull. Extend the affine functional to trace-one operators and absorb
+its constant into the identity.
+\end{proof}
+
+\subsection{A linear bound without a continuity loss}
+
+\begin{lemma}[Entropy score for an order]\label{lm:score}
+Let $\tr(L\,\cdot)$ majorize $\en$ on $\mix$. For each $\pi$ the
+maximizer $R_\pi$ of $S(R)-\tr(LR)$ over $\mix_\pi$ is unique and
+positive definite. Set
+\[
+ c_\pi=S(R_\pi)-\tr(LR_\pi),\qquad
+ b_\pi=-\logb R_\pi-L,\qquad
+ K_L=\max_\pi\sum_{j=1}^N|\tr(E_j b_\pi)|.
+\]
+Then $c_\pi\le0$, the nonconstant part of $b_\pi$ contains only terms
+excluded by $\pi$, and for every state $T$,
+\begin{equation}\label{eq:score}
+ S(T)-\tr(LT)
+ \le c_\pi+K_L e_\pi(T)-D_{\rm rel}(T\Vert R_\pi).
+\end{equation}
+For a supporting $L$ at $\rho$ from \Lm{lm:regular}, write $K_\rho=K_L$.
+\end{lemma}
+\begin{proof}
+Strict concavity gives uniqueness. If the maximizer has a zero
+eigenvalue, replacing it by $(1-\epsilon)R_\pi+\epsilon\id/D$
+adds at least $(\epsilon/D)\logb(D/\epsilon)$ from the kernel.
+The changes on its nonzero spectrum and in the affine functional are
+$O(\epsilon)$ as $\epsilon\downarrow0$ for this fixed state and $L$.
+This contradicts maximality. Since $R_\pi$ has full rank, every
+traceless allowed direction admits variations of both signs. The
+derivative of entropy in such a direction $Z$ is
+$-\tr(Z\logb R_\pi)$. Stationarity gives $\tr(Zb_\pi)=0$.
+
+The constant part of $b_\pi$ is $c_\pi\id$, as is seen by evaluating
+it on $R_\pi$. It is nonpositive because
+$\tr(LR_\pi)\ge\en(R_\pi)\ge S(R_\pi)$. Finally
+\[
+ S(T)-\tr(LT)=\tr(Tb_\pi)-D_{\rm rel}(T\Vert R_\pi).
+\]
+Expand $T$ in the dual basis of \Def{df:basis} and bound each excluded
+expectation by $e_\pi(T)$.
+\end{proof}
+
+The logarithm is taken at an ordered optimizer, which has full rank.
+A conditional state may have arbitrarily small eigenvalues without
+affecting the constant in \eqref{eq:score}.
+
+\begin{theorem}[Rate and interior error]\label{th:entropy}
+Under Assumptions~\ref{as:finite} and \ref{as:joint}, \eqref{eq:B}
+holds for all $\rho\in\mix$. For $\rho\in\ri\mix$ and $n\ge4N$,
+\begin{equation}\label{eq:interior}
+ 0\le\Delta_n\le K_\rho Q_0\sqrt n+N\logb(n+1).
+\end{equation}
+One may take $B_\rho=K_\rho Q_0+2N+2\sqrt N\logb D$ in \Th{th:rate}
+for $N\ge1$.
+\end{theorem}
+\begin{proof}
+Take a symmetric maximum-entropy extension using \Lm{lm:sym}. Split
+it as in \Sec{sec:sample} and apply \Lm{lm:splitent} with the two
+count labels. In either direction the conditional marginal has mean
+$\rho$. At an interior point use \Lm{lm:score} with a minimizing
+order for each outcome and drop the nonpositive terms. Thus
+\[
+ \E S(\tau_Y)\le \tr(L\rho)+K_\rho\E e(\tau_Y)
+ \le \en(\rho)+K_\rho Q_0/\sqrt n .
+\]
+The same estimate holds for the other block. The two block sizes sum
+to $n$, which proves the upper bound. The lower bound follows from
+\Lm{lm:benchmark}. Use $\logb(n+1)\le2\sqrt n$ and, for $n<4N$,
+$\Delta_n\le n\logb D$ to get the stated constant.
+
+At any $\rho\in\mix$ take the repaired states $R_Y$ of
+\Th{th:finite}. Their mean $\sigma_n$ tends to $\rho$. Since
+$\E\one{\tau_Y-R_Y}\le R_0Q_0/\sqrt n$, uniform continuity of entropy
+on the fixed state space gives
+$\E|S(\tau_Y)-S(R_Y)|=o(1)$ as $n\to\infty$, uniformly over the
+candidate extensions. For instance split at distance $n^{-1/4}$ and
+use Markov's inequality above this threshold. Combining repeated
+orders by concavity gives $\E S(R_Y)\le\en(\sigma_n)$. By upper
+semicontinuity the upper limit of this last expression is at most
+$\en(\rho)$. Apply this separately to each block and divide
+\eqref{eq:splitent} by $n$. The label contribution tends to zero.
+The lower bound in \eqref{eq:bench} now squeezes both entropy maxima
+per site to $\en(\rho)$, giving \eqref{eq:B}.
+\end{proof}
+
+\begin{corollary}[No extensive advantage over aggregate mixtures]\label{co:adv}
+For every fixed $\rho\in\mix$,
+$(M_n^{\rm ord}-M_n)/n\to0$. If $\rho\in\ord$, both costs vanish
+for every $n$.
+\end{corollary}
+\begin{proof}
+Subtract the limits in \eqref{eq:B}. In the fixed-order case the
+product is itself an ordered extension and its cost is zero.
+\end{proof}

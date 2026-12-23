@@ -1,0 +1,46 @@
+python -I -B anc/check_quantum.py
+OCB marginal score 8/7 opposite-order product normalization 65/49
+CS two-trial S x S 64/49 Schur tests passed
+weak tester 37/35 cutoff sums and moments passed
+qubit local spans 1 13 13 13 13
+qubit local spans 2 169 205 241 241
+qubit local spans 3 2197 3277 4033 4033
+two-state transition contraction passed
+single-inversion positivity and switch compressions passed
+unequal-marginal witness and separate-party order tests passed
+attenuated bit identity through length 5 and erasure control passed
+
+python -I -B anc/check_schedules.py
+bounded displacement, all rows through n=7 passed
+flagged witness inequalities passed
+majority gains through n=12 and all reduced transforms through n=5 passed
+centered tail and symmetric dimension ratios passed
+relative rankings, minimum chain coloring, descending subsequences through n=7 passed
+interval and boundary identities through n=9 passed
+open and closed paths have one and two consistent assignments
+
+python -I -B anc/switch.py
+exact link matrix elements 120 and upstream control tests pass
+65536 AB pairs; conflicting coefficients (joint, synchronized, opposite): 72 0 36
+both the independent joint product and the reversed visit test are rejected
+
+python -I -B anc/qubits.py
+Pauli pairs 65536; free 7281; commuting subgroup 64; survivors 7
+opposing cross term rejected
+exact characteristic polynomial, partial traces and interval endpoints pass
+numerical root, optimum, ordered, trial: 0.1825323451 0.0465660156 0.0591769218 0.0474396971
+
+python -I -B anc/votes.py
+exact tie and coordinate weights, n = 2,...,12
+majority 1/4 records 262144 forbidden 185192 all marginal tests pass; arbitrary discard False
+majority 1/2 records 262144 forbidden 185192 all marginal tests pass; arbitrary discard False
+perfect 1/4 records 262144 forbidden 185192 all marginal tests pass; arbitrary discard False
+pointwise 1/4 records 262144 forbidden 185192 all marginal tests pass; arbitrary discard True
+uncalibrated majority rejected
+exact majority saving at n=301 in 102632 to 102633 units of 1/100000 bit
+floating C, slope, constant, strong limit: 0.0595127567 0.0642153641 -0.0918448189 1.0112244029
+n 2000 majority minus expansion 0.00100431 tangent width at most (rounded) 0.48468370
+n 2001 majority minus expansion 0.00167693 tangent width at most (rounded) 0.48444160
+n 10000 majority minus expansion 0.00045416 tangent width at most (rounded) 0.20902791
+n 10001 majority minus expansion 0.00076611 tangent width at most (rounded) 0.20900701
+
