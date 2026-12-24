@@ -25,14 +25,15 @@ It is an operational reason for seeing order in repeatable interactions.
 It says what description the observations admit, without inferring a
 physical time coordinate or the actual construction of a device.
 
-Two published questions sharpen this distinction. Jia and Sakharwade
-asked when different local descriptions can come from one global
-process \cite[Sec.~IV, p.~6]{JS}. The repeated marginal is the simplest
-instance. Costa, Barrett and Shrapnel asked whether exchangeability
-preserves causal separability in the components of a mixture
-\cite[pp.~11--12]{CBS}. Their laboratories in different trials are
-separate parties. Here the answer changes according to how many
-members of the sequence have to be separable.
+Jia and Sakharwade asked when local descriptions can come from
+one global process \cite[Sec.~IV, p.~6]{JS}. Costa, Barrett and
+Shrapnel asked about causal separability of the components of an
+exchangeable sequence \cite[pp.~11--12]{CBS}. Rozhkov
+\cite[Thms.~1, 2, 4]{Rozhkov} first answered the grouped versions of these
+questions on 7 December 2026. He treated independent products,
+repeated marginals and de Finetti mixtures under joint local access. We ask how little sequential memory gives
+the same tests. We also treat different prescribed marginals and
+separability when trials have distinct parties as in \cite{CBS}.
 
 \subsection{One bit and a choice of visits suffice}
 
@@ -75,7 +76,7 @@ Exactly those mixtures for unbounded longest reversal. Other processes survive a
 Same visit order, any memory & Every valid process, by independent repetition &
 \cite[Sec.~7]{Tao}, \Prop{pr:sync}\\[4pt]
 Arbitrary joint control & Exactly the mixtures of fixed orders &
-\Prop{pr:infinite}\\
+Rozhkov \cite[Thm.~4]{Rozhkov}, \Prop{pr:infinite}\\
 \bottomrule
 \end{tabular}
 \caption{Each one-bit row allows one bit per laboratory. More sequential
@@ -186,6 +187,11 @@ example \cite[Sec.~III, Eq.~(4), Prop.~2]{JS}. A general composition
 law respecting mixtures and agreeing with products for compatible
 orders is excluded by Allard Gu\'erin et al.\ \cite[Theorems~1--2]{Guerin}.
 A source can instead choose correlations for a given marginal.
+Rozhkov \cite[Thms.~1--2]{Rozhkov} gives sharp tests on a fixed
+signature with $r\ge2$ laboratories having both ports nontrivial.
+For independent products from a family, $r$ copies test for a
+common order. For a mixture of powers, $2r$ copies force almost
+every draw to fit an order, which can depend on the draw.
 For independent powers, Tao's preprint \cite[Theorems~1--3]{Tao}
 uses blocking families and last-party elimination to test compatibility
 with a fixed order. It bounds distance in terms of normalization defects
@@ -207,14 +213,28 @@ test of causal nonseparability \cite[Sec.~IV]{Araujo}. Control noise
 copies \cite[pp.~9--10]{Taddei} affect its interpretation. Our
 two-use obstruction allows mixed marginals and arbitrary correlations.
 
-\paragraph{Averaging identifies the marginal.}
-The analogy with shareability of states \cite[Theorem~1]{DPS}
-suggests symmetrizing a candidate and taking a limit. The ordinary
-state de Finetti theorem then supplies powers of states. The blocking
-criterion in \Lm{lm:block} and a squared moment show that each state
-in this representation almost surely fits one order. We infer a
-decomposition of the common marginal. We do not infer a decomposition
-of the supplied finite extension.
+\paragraph{Which extensions are equivalent?}
+Rozhkov \cite[Thm.~4]{Rozhkov} permits an arbitrary joint channel
+across the copies at each laboratory and deletes trials uniformly.
+In our normalization this deletion is partial trace. Averaging over
+permutations preserves equal marginals, so his symmetric extension
+test and our joint test give the same marginal set at each length.
+His infinite criterion is exactly \Prop{pr:infinite}. As in the
+shareability test for states \cite[Thm.~1]{DPS}, one can take a limit.
+A squared moment then restricts the de Finetti law to fixed orders.
+We show that one bit and independent rotations impose these joint
+constraints even before averaging. As Rozhkov notes \cite[p.~16]{Rozhkov},
+the parties in different trials stay separate in \cite{CBS}.
+\Th{th:cbs} treats causal separability in that setting.
+
+\paragraph{What a finite extension guarantees.}
+For $r\ge2$, Rozhkov \cite[Thms.~3, 5--6, Cor.~1]{Rozhkov}
+bounds the distance to the hull by $O(n^{-1/(2r)})$ and gives a
+three-laboratory example at distance at least $1/(4n)$ in half
+trace norm, hence $1/(2n)$ in our norm. His optimal exponents
+$1/r$ and $1/(2r)$ concern normalization defects for independent
+products and latent mixtures. For exactly valid extensions,
+\Th{th:A} gives sharp decay rates in the number of uses.
 
 Finite de Finetti estimates give product approximations for small
 symmetric reductions \cite[Theorem~II.7]{CKMR}. Linear constraints
@@ -231,10 +251,10 @@ of different trials are interleaved.
 \paragraph{Organization.}
 Sections~\ref{sec:setting} and \ref{sec:results} specify the models
 and results. Sections~\ref{sec:orders} and \ref{sec:access} give the
-order tests and the bit construction. \Sec{sec:marginals} answers
-Jia and Sakharwade. \Sec{sec:switch} treats the two switches.
+order tests and the bit construction. \Sec{sec:marginals} treats lists
+of prescribed marginals. \Sec{sec:switch} treats the two switches.
 Sections~\ref{sec:sample}--\ref{sec:schedules} quantify the role of
-scheduling. \Sec{sec:exchange} answers Costa, Barrett and Shrapnel.
+scheduling. \Sec{sec:exchange} treats separability across distinct parties.
 Sections~\ref{sec:rate} and \ref{sec:vote} establish the information
 rate and the majority example. The appendices give the sampled block
 bound, the finer cost estimates and the finite checks.

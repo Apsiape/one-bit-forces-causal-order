@@ -2,11 +2,13 @@
 
 ## Unlimited reuse when each laboratory chooses its visit order
 
-Seth Douglas and Nidhal Mghirbi. Preprint, version 1.0.0, 23 December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.25578881) (all versions); version 1.0.0: [10.5281/zenodo.25578882](https://doi.org/10.5281/zenodo.25578882). The archive holds exactly the files in `paper/`.
+Seth Douglas and Nidhal Mghirbi. Preprint, version 1.1.0, 24 December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.25578881) (all versions); version 1.1.0: [10.5281/zenodo.25605193](https://doi.org/10.5281/zenodo.25605193). The archive holds exactly the files in `paper/`.
+
+Changes in version 1.1.0: we credit D. Rozhkov ([10.5281/zenodo.24935066](https://doi.org/10.5281/zenodo.24935066)) for the unlimited-extension criterion under joint access and compare joint with sequential access. The theorems and programs are unchanged.
 
 ## Abstract
 
-Which processes allow unlimited reuse? Suppose each laboratory independently chooses its visit order in advance and can retain one classical bit between visits. On fixed finite spaces, exactly the mixtures of fixed causal orders qualify. At each length, one joint process must work for all allowed schedules and give the prescribed marginal at each use under depolarizing discard. Uses may be correlated. At every length, one bit and independent cyclic rotations impose exactly the normalization conditions of arbitrary joint operations. We give sharp worst-case distance exponents for finite reuse on suitable fixed spaces. With no memory or a common visit order, every process can be repeated. If visits can move only a bounded number of places, some processes outside the mixture set remain reusable even with unlimited quantum memory. Now consider a single exchangeable sequence with distinct parties across trials. Causal separability at arbitrarily large lengths forces almost every draw from its representing law to be causally separable. For each fixed N ≥ 2, separability through N trials need not suffice.
+Rozhkov (7 December 2026) showed that with joint access to all copies at each laboratory, the processes admitting unlimited symmetric extension are exactly the mixtures of fixed causal orders. We obtain the same criterion when each laboratory chooses its visit order in advance and retains one classical bit between visits. At each length, one process must work for all allowed schedules and give the prescribed marginal at every use under depolarizing discard. Uses may be correlated. Independently chosen cyclic rotations already impose all joint normalization conditions. We give sharp worst-case distance exponents for finite reuse on suitable fixed spaces. With no memory or a common visit order, every process can be repeated. Bounded displacement can allow processes outside the mixture set even with unlimited quantum memory. For a single exchangeable sequence with distinct parties across trials, causal separability at arbitrarily large lengths forces almost every draw from the representing law to be causally separable. Separability through any fixed N ≥ 2 need not suffice.
 
 ## Archive contents
 
@@ -35,6 +37,6 @@ The language models Claude Opus 5.5 and GPT-6.3 Astra assisted with this work; t
 
 ## Citation and license
 
-Douglas, Seth, and Nidhal Mghirbi (2026). *One bit of memory per laboratory forces a mixture of fixed causal orders: Unlimited reuse when each laboratory chooses its visit order*. Version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.25578882. [Citation metadata](CITATION.cff)
+Douglas, Seth, and Nidhal Mghirbi (2026). *One bit of memory per laboratory forces a mixture of fixed causal orders: Unlimited reuse when each laboratory chooses its visit order*. Version 1.1.0. Zenodo. https://doi.org/10.5281/zenodo.25605193. [Citation metadata](CITATION.cff)
 
 Paper and documentation are licensed under CC BY 4.0; the check programs under MIT. [Licensing details](RIGHTS.md)

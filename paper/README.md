@@ -2,9 +2,9 @@
 
 *Unlimited reuse when each laboratory chooses its visit order*
 
-Seth Douglas and Nidhal Mghirbi · 23 December 2026 · [doi:10.5281/zenodo.25578881](https://doi.org/10.5281/zenodo.25578881)
+Seth Douglas and Nidhal Mghirbi · 24 December 2026 · [doi:10.5281/zenodo.25578881](https://doi.org/10.5281/zenodo.25578881)
 
-[Read the article](main.pdf). Figure 1 compares the access rules. Sections 4–5 prove the one-bit theorem, section 6 treats the marginal question of Jia and Sakharwade, and section 11 treats the exchangeability question of Costa, Barrett and Shrapnel. Section 10 gives sharp bounds for restricted schedules. The normalized operator for one use is the object classified by unlimited reuse. Appendix A concerns a uniformly sampled block.
+[Read the article](main.pdf). Figure 1 compares the access rules. [Rozhkov](https://doi.org/10.5281/zenodo.24935066) established the unlimited-extension criterion for joint access. One bit per laboratory and independently chosen cyclic rotations suffice to impose those normalization tests. Sections 4–5 prove the one-bit theorem, section 6 treats the marginal question of Jia and Sakharwade, and section 11 treats the exchangeability question of Costa, Barrett and Shrapnel. Section 10 gives sharp bounds for restricted schedules. The normalized operator for one use is the object classified by unlimited reuse. Appendix A concerns a uniformly sampled block.
 
 ## Build the PDF
 
